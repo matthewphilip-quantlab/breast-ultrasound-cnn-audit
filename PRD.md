@@ -37,8 +37,13 @@ Istilah yang dipakai di seluruh dokumen:
 
 - **Data mentah:** 647 gambar jinak dan ganas sebelum dibersihkan.
 - **Data bersih:** 457 gambar setelah dibersihkan.
-- **Kembaran:** gambar lain di kelompok yang sama, yaitu salinan, gambar hampir identik, atau gambar berbeda dari benjolan yang tampak sama.
-- **Kelompok:** kumpulan gambar yang saling kembar. Ini bukan jaminan "satu benjolan" atau "satu pasien".
+- **Salinan:** gambar yang sama menurut daftar masalah atau checksum. Wakil tiap kumpulan salinan adalah gambar bersihnya. Jika tidak ada, wakilnya gambar dengan nomor file terkecil.
+- **Kembaran pasti:** pasangan salinan, atau pasangan yang dinilai Philip sebagai salinan atau benjolan yang tampak sama.
+- **Pasangan ragu:** pasangan kandidat yang dijawab "tidak yakin" oleh Philip, atau belum ia periksa.
+- **Kelompok:** gambar yang wakilnya sekelas dan berada di blok 10 nomor file yang sama (1–10, 11–20, dan seterusnya). Salinan selalu ikut kelompok wakilnya. Kembaran pasti lain dan pasangan ragu tidak menggabungkan kelompok. Kelompok bukan jaminan "satu benjolan" atau "satu pasien".
+- **Daftar pengecualian** (`purge.csv`): gambar di luar fold uji yang tidak boleh dipakai melatih model untuk fold itu. Isinya setiap gambar yang:
+  - berpasangan pasti atau ragu dengan gambar uji bersih, termasuk semua salinan dari kedua gambar itu, atau
+  - wakilnya sekelas dan nomor filenya berselisih 1 atau 2 dari wakil gambar uji.
 
 Kelas normal tidak dipakai karena BrEaST hanya punya 4 gambar normal.
 
@@ -52,9 +57,9 @@ Tiga skenario dinilai pada **457 gambar bersih yang sama dengan fold yang sama**
 
 | Skenario | Data latih untuk fold uji k |
 |---|---|
-| B | Semua gambar mentah yang kelompoknya bukan di fold k |
-| A | Sama dengan B, ditambah kembaran dari gambar uji. Gambar bukan kembaran dengan kelas yang sama dibuang acak sebanyak tambahan itu, supaya jumlahnya sama dengan B |
-| C | Hanya gambar bersih yang bukan di fold k |
+| B | Semua gambar mentah di luar fold k dan di luar daftar pengecualian untuk fold k |
+| A | B ditambah kembaran pasti dari gambar uji, dikurangi gambar acak sekelas yang bukan kembaran sebanyak tambahannya, supaya jumlahnya sama dengan B |
+| C | Hanya gambar bersih dari B |
 
 - **Utama:** AUROC(A) − AUROC(B), yaitu efek split.
 - **Sekunder:** AUROC(B) − AUROC(C), yaitu efek pembersihan, termasuk efek data yang berkurang. Lalu A − B khusus pada gambar uji yang punya kembaran.
@@ -125,7 +130,7 @@ Model dilatih ulang untuk tiap versi gambar:
 ## 4. Metode
 
 1. **Input:** grayscale 224 × 224 disalin ke 3 kanal. Rasio gambar dipertahankan dan sisanya diberi padding, karena rasio tinggi-lebar benjolan adalah tanda klinis. Kanal transparan digabung ke latar hitam.
-2. **Split:** stratified 5-fold per kelompok pada 647 gambar mentah, dengan satu susunan fold tetap. Stratifikasi memakai kelas, status bersih, dan ada tidaknya teks.
+2. **Split:** stratified 5-fold per kelompok pada 647 gambar mentah, dengan satu susunan fold tetap. Stratifikasi memakai kelas, status bersih, dan ada tidaknya teks. Untuk tiap fold uji, gambar di daftar pengecualian dikeluarkan dari data latih.
 3. **Seed:** 3 seed training per fold. Ada 5 × 3 = 15 model per konfigurasi.
 4. **Baseline:** prevalence; ukuran gambar saja; fitur tekstur; fitur ResNet-18 beku + logistic regression.
 5. **Model utama:** fine-tune ResNet-18 pada data bersih (skenario C). Pembanding: EfficientNet-B0.
@@ -135,8 +140,8 @@ Model dilatih ulang untuk tiap versi gambar:
 
 ### Tes sensitivitas untuk BUSI tanpa ID pasien
 
-1. Cari gambar mirip dengan perceptual hash dan embedding, tanpa melihat label. Pasangan teratas diperiksa manual.
-2. Ulangi evaluasi dengan split blok: 10 nomor file berurutan di kelas yang sama selalu berada di satu fold.
+1. Cari gambar mirip dengan perceptual hash, embedding, dan korelasi piksel. Label hanya dipakai untuk memilih 50 dari 350 pasangan kandidat, yaitu yang sekelas dan bernomor file berdekatan. Philip memeriksa 137 pasangan. Sisanya, 213 pasangan, diperlakukan sebagai ragu.
+2. Ulangi skenario C tanpa mengeluarkan pasangan ragu. Gambar yang dikeluarkan karena kembaran pasti atau nomor file berdekatan tetap dikeluarkan.
 3. Laporkan batas risiko. Dengan asumsi 1,3 gambar per pasien (780/600), sekitar 34% gambar uji punya saudara di data latih. Dalam kasus terburuk, AUROC asli 0,85 bisa terlihat sekitar 0,93.
 
 Skor BUSI selalu disebut **performa pengembangan**, bukan performa pada pasien baru.

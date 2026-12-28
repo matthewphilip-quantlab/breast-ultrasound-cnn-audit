@@ -17,7 +17,9 @@ Proyek: klasifikasi USG payudara jinak dan ganas, dengan fokus pada kebocoran da
    - Di Phase 6 data dibuka hanya setelah tag `freeze-v1` di-push dan Philip mengizinkan di sesi itu.
    - Fungsi pembaca data luar wajib gagal jika `FREEZE.json` tidak ada.
 2. **Fold uji hanya untuk menilai.** Jangan memakainya untuk early stopping, memilih konfigurasi, normalisasi, atau threshold per fold.
-3. **Satu kelompok hanya boleh ada di satu fold.** Satu-satunya pengecualian adalah skenario A di Phase 4.
+3. **Satu kelompok hanya boleh ada di satu fold, dan gambar di `purge.csv` untuk fold uji k tidak boleh dipakai melatih model fold k.** Pengecualiannya hanya dua:
+   - Skenario A di Phase 4 menambahkan kembaran pasti dari gambar uji.
+   - Tes sensitivitas memasukkan kembali gambar yang dikeluarkan hanya karena pasangan ragu (`reason` = `pair_ragu`).
 4. **Jangan mengarang angka.** Setiap angka di laporan berasal dari file di `results/` atau output yang ditempel.
 5. **Jangan menyesuaikan kode supaya jumlahnya cocok.** Jika hitungan berbeda dari PRD, berhenti dan laporkan selisihnya.
 6. **Jangan commit gambar, mask, atau bobot model.** Commit manifest, split, konfigurasi, checksum, dan hasil dalam bentuk tabel.
