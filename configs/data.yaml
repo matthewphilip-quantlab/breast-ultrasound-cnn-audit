@@ -6,6 +6,10 @@ paths:
   breast_images: data/external/breast/BrEaST-Lesions_USG-images_and_masks
   breast_clinical: data/external/breast/BrEaST-Lesions-USG-clinical-data-Dec-15-2023.xlsx
   busbra_root: data/external/busbra
+  busbra_images: data/external/busbra/BUSBRA/Images
+  busbra_masks: data/external/busbra/BUSBRA/Masks
+  busbra_table: data/external/busbra/BUSBRA/bus_data.csv
+  busbra_overlay_sheet: results/phase_1/busbra_overlay_check.png
   manifest: data/manifests/manifest_busi.csv
   pair_candidates: data/manifests/pair_candidates.csv
   pair_review: data/manifests/pair_review.csv
@@ -45,3 +49,9 @@ external:
     expected: {images: 256, benign: 154, malignant: 98, normal: 4}
     class_column: Classification
     patient_id_column: CaseID
+  busbra:
+    expected: {images: 1875, patients: 1064, benign_patients: 722, malignant_patients: 342}
+    class_column: Pathology
+    patient_id_column: Case
+    image_id_column: ID
+    overlay_sheet: {n_images: 50, seed: 0, columns: 5, cell: [600, 480]}

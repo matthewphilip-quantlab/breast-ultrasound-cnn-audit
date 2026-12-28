@@ -3,12 +3,13 @@
 Pixels are never decoded and no feature is computed. Image headers are read
 for size and mode. Nothing here links a file to its label.
 
-Run: python -m src.data.record_external
+Run: python -m src.data.record_external [breast] [busbra]
 """
 
 import hashlib
 import json
 import re
+import sys
 from collections import Counter
 
 import pandas as pd
@@ -84,22 +85,71 @@ def record_breast(cfg):
     }
 
 
+def patient_labels(table, patient_column, class_column):
+    """Count patients per class, and list patients that have two labels."""
+    n_labels = table.groupby(patient_column)[class_column].nunique()
+    mixed = sorted(n_labels[n_labels > 1].index.tolist())
+    single = table[~table[patient_column].isin(mixed)].drop_duplicates(patient_column)
+    return single[class_column].value_counts().to_dict(), mixed
+
+
 def record_busbra(cfg):
     """Record BUS-BRA, or its absence."""
-    if not data_files(ROOT / cfg["paths"]["busbra_root"]):
+    paths, spec = cfg["paths"], cfg["external"]["busbra"]
+    base = ROOT / paths["busbra_root"]
+    files = data_files(base)
+    if not files:
         return {"dataset": "BUS-BRA", "status": "not_available"}
-    raise NotImplementedError("BUS-BRA has arrived. Add its recorder before continuing.")
+    images = data_files(ROOT / paths["busbra_images"])
+    masks = data_files(ROOT / paths["busbra_masks"])
+    table = pd.read_csv(ROOT / paths["busbra_table"])
+    patient_column, class_column = spec["patient_id_column"], spec["class_column"]
+    per_patient, mixed = patient_labels(table, patient_column, class_column)
+    images_per_patient = table[patient_column].value_counts()
+    per_file, combined = checksums(files, base)
+    actual = {
+        "images": len(images),
+        "patients": int(table[patient_column].nunique()),
+        "benign_patients": per_patient.get("benign", 0),
+        "malignant_patients": per_patient.get("malignant", 0),
+    }
+    table_ids = set(table[spec["image_id_column"]])
+    return {
+        "dataset": "BUS-BRA",
+        "status": "recorded",
+        "n_images": len(images),
+        "n_masks": len(masks),
+        "n_table_rows": len(table),
+        "image_names_match_table": {p.stem for p in images} == table_ids,
+        "mask_names_match_images": {p.stem.replace("mask", "bus", 1) for p in masks}
+        == {p.stem for p in images},
+        "n_patients": actual["patients"],
+        "patient_id_column": patient_column,
+        "patients_by_n_images": {
+            str(k): int(v) for k, v in images_per_patient.value_counts().sort_index().items()
+        },
+        "patients_with_two_labels": mixed,
+        "classes_per_patient": per_patient,
+        "classes_per_image": table[class_column].value_counts().to_dict(),
+        "expected": spec["expected"],
+        "matches_expected": actual == spec["expected"] and not mixed,
+        "table_columns": [str(c) for c in table.columns],
+        "image_headers": header_summary(images),
+        "combined_sha256": combined,
+        "file_sha256": per_file,
+    }
 
 
-def main():
-    """Write one JSON file per external dataset."""
+def main(names):
+    """Write one JSON file per requested dataset (default: all)."""
     cfg = load_config()
-    for name, record in (("breast", record_breast), ("busbra", record_busbra)):
-        result = record(cfg)
+    recorders = {"breast": record_breast, "busbra": record_busbra}
+    for name in names or recorders:
+        result = recorders[name](cfg)
         out = ROOT / cfg["paths"]["external_manifest"].format(name=name)
         out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps({k: v for k, v in result.items() if k != "file_sha256"}, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

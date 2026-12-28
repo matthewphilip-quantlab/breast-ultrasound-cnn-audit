@@ -2,7 +2,7 @@
 
 **Untuk apa:** memastikan data yang dipakai benar, dan menyiapkan daftar gambar kembar untuk diperiksa Philip sebelum split dibuat.
 
-**Status:** Bagian A selesai, kecuali BUS-BRA yang belum tersedia. Berhenti di sini. Belum ada model yang dilatih, belum ada split, dan tidak ada yang di-push.
+**Status:** Bagian A selesai, termasuk BUS-BRA yang ditambahkan belakangan. Berhenti di sini. Belum ada model yang dilatih, belum ada split, dan tidak ada yang di-push.
 
 ## Kriteria lulus
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | Jumlah gambar cocok dengan PRD | Lulus | 17 hitungan, semua selisih 0 (`count_check.csv`) |
 | Tidak ada kelompok di dua fold | Belum bisa dinilai | Dikerjakan di Bagian B |
-| Data luar sudah dipindahkan | Belum | Tugas Philip. BrEaST masih ada di `data/external/breast/` |
+| Data luar sudah dipindahkan | Belum | Tugas Philip. BrEaST dan BUS-BRA masih ada di `data/external/` |
 
 ## Output mentah
 
@@ -97,42 +97,44 @@ malignant clean_no_annotation       127     127           0
 
 | | BrEaST | BUS-BRA |
 |---|---|---|
-| Status | Tercatat, cocok dengan harapan | **Belum tersedia** |
-| Gambar | 256 (154 jinak, 98 ganas, 4 normal), 266 mask | |
-| ID | `CaseID`, 256 nilai unik | |
-| Ukuran | Lebar 363–1024, tinggi 289–618 | |
-| Format | PNG, semuanya RGBA (punya kanal transparan) | |
-| Checksum gabungan | `00e91e8e0e1a5ca088c30cab8bf43e69bc950f5c600900c1a869d73ed8747ada` | |
+| Status | Cocok dengan harapan | Cocok dengan harapan |
+| Gambar | 256, dengan 266 mask | 1.875, dengan 1.875 mask |
+| Pasien | 256 nilai `CaseID` unik | 1.064 nilai `Case` unik |
+| Kelas | 154 jinak, 98 ganas, 4 normal | Per pasien: 722 jinak, 342 ganas. Per gambar: 1.268 jinak, 607 ganas |
+| Pasien dengan dua label | Tidak berlaku | 0 |
+| Gambar per pasien | 1 | 253 pasien punya 1, 811 pasien punya 2 |
+| Ukuran | Lebar 363–1024, tinggi 289–618 | Lebar 240–579, tinggi 268–478 |
+| Format | PNG, semuanya RGBA (punya kanal transparan) | PNG, semuanya grayscale, tanpa kanal transparan |
+| Checksum gabungan | `00e91e8e0e1a5ca088c30cab8bf43e69bc950f5c600900c1a869d73ed8747ada` | `f9ce8d714c8a3c7ca923d26f82a7f93ab7612cf6b32c652c1d851eeef748ae49` |
 
-Yang dibaca dari gambar BrEaST hanya header dan checksum. Tidak ada gambar yang ditampilkan.
-Pemeriksaan pasien BUS-BRA dengan dua label dan lembar `busbra_overlay_check.png` tertunda.
+- Checksum `BUSBRA.zip`: `ba3e6ed19cc37c682d8d39e25435bbf8a555a12cb7e641b5f2117685c95580ff`.
+- Nama gambar BUS-BRA cocok dengan tabelnya, dan tiap gambar punya satu mask.
+- Yang dibaca dari gambar hanya header dan checksum. Pengecualiannya 50 gambar acak BUS-BRA (seed 0) untuk `busbra_overlay_check.png`. Lembar itu tidak dibuka oleh Claude dan tidak masuk git. Skripnya diuji dengan gambar buatan.
 
 ### pytest
 
 ```
-..................                                                       [100%]
-18 passed in 1.11s
+....................                                                     [100%]
+20 passed in 1.89s
 ```
 
 ## Yang tidak sesuai harapan
 
 1. `benign_0433` dan `malignant_0145` adalah file yang identik sampai ke byte, tetapi labelnya berbeda. Keduanya sudah dibuang sebagai label bertentangan.
 2. Makalah tidak menyebutkan salinan mana yang harus disimpan.
-3. Sebagian pasangan kandidat tampak seperti benjolan yang sama dari sudut atau waktu berbeda, bukan salinan gambar. Contohnya P0196 dan P0200. PRD mendefinisikan kembaran sebagai "salinan atau gambar yang hampir identik", jadi kasus seperti ini belum jelas aturannya.
+3. Sebagian pasangan kandidat tampak seperti benjolan yang sama dari sudut atau waktu berbeda, bukan salinan gambar. Contohnya P0196 dan P0200. Philip memutuskan kasus seperti ini dihitung `same`, dan definisi di PRD sudah diperluas.
 
 Hitungan awal dari daftar masalah saja: 102 gambar bersih punya kembaran di data mentah, di atas batas 20 untuk H1. Angka resminya dihitung di Bagian B.
 
 ## Butuh keputusan Philip
 
-1. **Arti `same`:** apakah gambar berbeda dari benjolan yang tampak sama diisi `same`? Saran: ya, karena memisahkannya ke dua fold tetap bisa membocorkan informasi. Ini memperluas definisi di PRD, jadi perlu dicatat di `DECISIONS.md`.
-2. **Salinan yang disimpan:** sementara dipakai file dengan nomor terkecil. Jumlah gambar tidak terpengaruh.
-3. **Pemilihan 200 pasangan:** sementara dipakai peringkat terbaik dari dua ukuran kemiripan.
+Tidak ada. Semua keputusan sudah dicatat di `DECISIONS.md`.
 
 Tugas sebelum Bagian B:
 
-1. Isi `decision` di `data/manifests/pair_review.csv` dengan `same` atau `different`. Gambarnya ada di `results/phase_1/pair_sheets/` (40 lembar, 5 pasangan per lembar). Jangan membuka `pair_candidates.csv` dulu, karena `image_id` di sana memperlihatkan label.
-2. Taruh BUS-BRA di `data/external/busbra/` supaya A6 bisa diselesaikan, lalu periksa lembar 50 gambarnya.
-3. Setelah itu, pindahkan isi `data/external/` ke luar jangkauan Claude Code.
+1. Selesaikan `data/manifests/pair_review.csv`.
+2. Periksa `results/phase_1/busbra_overlay_check.png` untuk teks atau garis ukur.
+3. Pindahkan isi `data/external/` ke luar jangkauan Claude Code.
 
 ## Commit
 
@@ -142,5 +144,7 @@ Tugas sebelum Bagian B:
 | `400afcc` | Manifest BUSI dan verifikasi jumlah |
 | `da72223` | Pasangan kembar dan formulir pemeriksaan |
 | `5b03e8e` | Catatan BrEaST dan status BUS-BRA |
+| `29d6d16` | Definisi kembaran diperluas dan kolom `pair_type` |
+| `910d81b` | Persetujuan aturan `is_duplicate` |
 
-Laporan ini masuk di commit sesudahnya.
+Catatan BUS-BRA dan pembaruan laporan ini masuk di commit sesudahnya.
