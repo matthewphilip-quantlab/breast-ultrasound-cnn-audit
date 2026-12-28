@@ -14,8 +14,11 @@ paths:
   pair_candidates: data/manifests/pair_candidates.csv
   pair_review: data/manifests/pair_review.csv
   pair_review_ai: data/manifests/pair_review_ai.csv
+  pair_review_ai_wave2: data/manifests/pair_review_ai_wave2.csv
+  pair_scores_wave2: data/manifests/pair_scores_wave2.csv
   pair_audit: data/manifests/pair_audit.csv
   ai_ratings: results/phase_1/ai_review
+  ai_ratings_wave2: results/phase_1/ai_review/wave_2
   ai_images: results/phase_1/pair_sheets/ai_review
   external_manifest: data/manifests/external_{name}.json
   results: results/phase_1
@@ -49,12 +52,28 @@ pairs:
   display_seed: 0           # random left/right order on the sheets
   review_port: 8765         # local review tool, 127.0.0.1 only
 
+# Second wave of candidates, ranked by pixel correlation
+pairs_wave2:
+  thumbnail_size: 32        # resized without padding
+  n_top: 100                # highest correlation among all unlisted pairs
+  n_adjacent: 50            # highest correlation among same-class neighbouring files
+  max_file_gap: 2
+  id_seed: 404              # pair IDs in random order, so they do not follow the ranking
+
 ai_review:
   first_pass_seed: 101      # order and codes of the 200 pairs
   repeat_seed: 202          # choice, order and codes of the repeated pairs
   n_repeat: 40
   audit_seed: 303           # choice of audited "different" pairs and page order
   n_audit_different: 30
+  cell: [560, 460]
+
+ai_review_wave2:
+  first_pass_seed: 505
+  repeat_seed: 606
+  n_repeat: 30              # 20% of the pairs, as in wave 1
+  audit_seed: 707           # choice of audited "different" pairs and order of the whole list
+  n_audit_different: 20
   cell: [560, 460]
 
 external:

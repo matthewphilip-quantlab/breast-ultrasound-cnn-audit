@@ -1,0 +1,31 @@
+code,choice,reason
+D001,different,Measured tall shadow with sharp edges versus measured round mass without shadow
+D002,different,Small cysts in bright tissue versus irregular mass under a thick even layer
+D003,unsure,Both are pointed shadowing masses in bright tissue but the outline only partly matches
+D004,different,Irregular mass under a thick even layer versus small cysts in bright tissue
+D005,unsure,Similar bands and depth but one view shows two separate round masses and the other one wider mass
+D006,different,Wide lobulated mass above clear deep lines versus compact measured mass under arched bands
+D007,different,Grey nodules above a flat dark layer versus wide irregular shadow
+D008,different,Small nodule below a wide fat layer versus measured superficial area above muscle layers
+D009,different,Large lobulated mass above clear deep lines versus small branching mass
+D010,different,Superficial nodule above separate shadows versus wide shadow with bright foci
+D011,different,Measured superficial area above muscle layers versus oval nodule in the gland
+D012,different,Broad shadow with two peaks versus measured tall shadow with sharp edges
+D013,unsure,Both are left axillary views with a flat bright-centred structure but the layers only partly match
+D014,different,Small round nodule beside an oblique bright band versus irregular mass under a thick even layer
+D015,different,Superficial nodule above separate shadows versus broad shadow with two peaks
+D016,different,Measured superficial oval mass versus axillary view without that mass
+D017,unsure,Similar arched band above and a very dark lower part in both but the outline differs
+D018,different,Wide shadow with bright foci versus shadow between two large even fat lobules
+D019,lesion,Same irregular dark mass under the same thick even layer with the same dark cleft at the upper left
+D020,lesion,Same superficial broken dark mass with the same nodule on its right and the same position text
+D021,different,Shadowing area with a needle-like line versus small superficial nodule above flat muscle layers
+D022,different,Small round nodule above an irregular shadow versus paired vertical shadows
+D023,different,Blurred shadowing area versus small lobulated dark nodule above separate shadows
+D024,different,Branched mass with a bright focus versus pointed shadowing mass; nearby tissue differs
+D025,different,One large irregular shadowing mass versus two separate deep dark areas
+D026,different,Very small measured nodule versus irregular mass under a thick even layer
+D027,different,Small round nodule beside an oblique bright band versus irregular mass under a thick even layer
+D028,lesion,Same flat oval nodule with the same small cystic cluster beside it at the same depth
+D029,different,Superficial nodule above separate shadows versus round dark mass
+D030,different,Measured oval mass at 9 o'clock versus two deep dark areas

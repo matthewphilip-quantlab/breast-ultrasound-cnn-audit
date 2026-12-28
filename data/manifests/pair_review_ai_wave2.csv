@@ -1,0 +1,151 @@
+pair_id,decision,note,reason
+P0396,different,,Oval cyst in the left breast versus right axillary view
+P0397,same,unsure,Small dark cyst near a bright band under similar fat lobules but at a different depth
+P0398,different,,Strong shadow without a clear lower border versus lobulated mass above clear deep lines
+P0399,different,,Pointed shadowing mass versus compact mass with bright tissue below; the bands do not match
+P0400,different,,Measured tall shadow with sharp edges versus broad shadowing area with two peaks
+P0401,same,unsure,Large shadowing masses at a similar depth with similar surface bands but only a partly matching outline
+P0402,different,,Shadowing area with a needle-like line versus axillary view with a flat node
+P0403,same,unsure,Similar pointed shadowing masses at the same depth but the outline and nearby tissue only partly match
+P0404,different,,Small lobulated dark nodule above shadows versus blurred area with a dark cleft
+P0405,same,lesion,Same shadowing mass with the same notched top and pointed left corner at the same depth
+P0406,different,,Solid mass with bright foci versus smooth uniform dark collection with bright bands below
+P0407,different,,Small oval node with a bright centre versus two deep dark areas
+P0408,different,,Measured tall shadow with sharp edges versus wide measured mass without shadow
+P0409,different,,Small superficial cyst and deep dark area versus irregular shadowing mass under a thick even layer
+P0410,different,,Measured round mass without shadow versus measured tall shadow with sharp edges
+P0411,different,,Both shadow strongly but one has two dark peaks under flat bands and the other bright foci on its surface
+P0412,same,unsure,Dark masses at a similar depth in similar tissue but the outline and bright foci only partly match
+P0413,same,lesion,Same superficial broken dark mass with the same nodule on its right and the same position text
+P0414,different,,Irregular shadowing mass under a thick even layer versus very small measured nodule
+P0415,same,unsure,Similar pointed shadowing masses at the same depth but the outline and nearby tissue only partly match
+P0416,different,,Deep shadowing area below small nodules versus superficial tall dark mass
+P0417,different,,Strong shadow without a clear lower border versus lobulated mass above clear deep lines
+P0418,different,,Deep round nodule with a bright focus versus superficial oval nodule
+P0419,different,,Shadow between two large even fat lobules versus wide shadowing area with bright foci
+P0420,different,,Axillary view without a mass versus measured superficial oval mass
+P0421,same,lesion,Same large lobulated mass with a bright notch between its lobes and the same very dark lower part at the same depth
+P0422,different,,Compact branching mass versus wide irregular dark area
+P0423,different,,Two separate deep dark areas versus one large irregular shadowing mass
+P0424,different,,Irregular area with small cysts beside it versus broad shadow under rounded bright lobules
+P0425,different,,Irregular area with small cysts beside it versus large smooth-topped mass
+P0426,different,,Wide irregular shadow versus superficial nodule above separate shadows
+P0427,different,,Broad shadowing area with two peaks versus lobulated mass above clear deep lines
+P0428,different,,Irregular shadowing mass under a thick even layer versus small cysts in bright tissue
+P0429,different,,Axillary tissue without a mass versus measured superficial mass
+P0430,same,unsure,Dark masses at a similar depth under similar bands but one view shows two separate round masses
+P0431,different,,Small round cyst in bright tissue versus wide irregular dark area
+P0432,same,unsure,Small cysts in the same kind of bright tissue but no landmark clearly matches
+P0433,different,,Shadowing area with a needle-like line versus measured oval mass at 9 o'clock
+P0434,different,,One lobulated central mass versus two separate deeper dark areas; the tissue layers differ
+P0435,different,,Measured oval mass at 9 o'clock versus tall strongly shadowing mass
+P0436,different,,Lobulated mass above clear deep lines versus two separate deep dark areas
+P0437,different,,Small branching mass versus large lobulated mass above clear deep lines
+P0438,different,,Shadowing area with a needle-like line versus two deep dark areas
+P0439,different,,Very small measured nodule versus larger mass with two lobes
+P0440,different,,Shadow below a curved surface and a ring-shaped node versus two deep dark areas
+P0441,different,,Mass under a bulging skin line with a bright centre versus lobulated mass under flat skin
+P0442,different,,Shadowing area with bright foci on its surface versus superficial nodule above separate shadows
+P0443,same,unsure,Strongly shadowing masses of similar width and depth but the outline and nearby tissue only partly match
+P0444,different,,Small oval nodule in bright tissue versus larger oval mass with a clear capsule
+P0445,different,,One wide irregular mass versus two small round nodules
+P0446,different,,Irregular shadowing mass under a thick even layer versus small round nodule beside an oblique bright band
+P0447,different,,Both shadow strongly but the upper outline and the bands above do not match
+P0448,same,unsure,Similar large shadowing masses with similar surface bands but the outline only partly matches
+P0449,different,,Measured tall shadow with sharp edges versus wide irregular shadow; the bands do not match
+P0450,different,,Paired vertical shadows versus small round nodule above an irregular shadow
+P0451,different,,Two deep dark areas versus small superficial oval nodule above flat muscle layers
+P0452,different,,Small round nodule versus two larger deep dark areas
+P0453,different,,Small superficial oval nodule above flat muscle layers versus wide shadowing area
+P0454,different,,Measured oval mass at 9 o'clock versus large irregular mass with a spike at the top
+P0455,different,,Wide mass without deep shadow versus narrow strongly shadowing mass
+P0456,different,,Smooth oval dark mass versus wide shadowing area with bright foci
+P0457,different,,Small cysts in bright tissue versus irregular shadowing mass under a thick even layer
+P0458,different,,Large oval mass with a smooth upper border versus irregular lobulated mass
+P0459,different,,Both shadow strongly but the surface outline and the tissue above do not match
+P0460,same,unsure,Similar masses with bright foci and bands converging from both sides but the outline only partly matches
+P0461,different,,Irregular shadowing mass under a thick even layer versus small superficial cyst and deep dark area
+P0462,different,,Small round dark cyst versus long flat dark layer
+P0463,different,,Small round nodule beside an oblique bright band versus irregular shadowing mass
+P0464,different,,Strong shadow without a clear lower border versus lobulated mass above clear deep lines
+P0465,same,lesion,Same mass with the same arched bright band above and the same bright foci on its right side
+P0466,different,,Shadowing area with a needle-like line versus view with a small cyst and no matching bands
+P0467,different,,Large strongly shadowing mass versus branched dark mass with a bright focus; nearby tissue differs
+P0468,different,,Strong wide shadow versus two separate deep dark areas
+P0469,same,lesion,Same irregular dark mass under the same thick even layer with the same dark cleft at the upper left
+P0470,different,,Small oval nodule in bright tissue versus two deep dark areas
+P0471,different,,Irregular branching mass versus round lobulated mass; the deep layers differ
+P0472,different,,Irregular shadowing mass under a thick even layer versus small superficial cyst and deep dark area
+P0473,different,,Oval nodule in the gland versus measured superficial area above flat muscle layers
+P0474,different,,Two deep dark areas versus measured oval mass at 9 o'clock
+P0475,different,,Blurred shadowing area with a small dark cleft versus defined mass with bright foci; the bands differ
+P0476,different,,Small superficial cyst and deep dark area versus irregular shadowing mass under a thick even layer
+P0477,different,,Shadow below small nodules versus blurred area with a small dark cleft; the bands differ
+P0478,different,,Irregular shadowing mass under a thick even layer versus small round nodule beside an oblique bright band
+P0479,different,,Wide irregular shadow versus measured oval mass at 9 o'clock
+P0480,different,,Smooth oval mass versus wide shadowing area with bright foci
+P0481,same,unsure,"Inconsistent: first different, repeat unsure. Both are axillary views but the bands and the bright-centred structure do not match"
+P0482,different,,Broad shadowing area versus superficial nodule above separate shadows; no landmark matches
+P0483,different,,Blurred shadowing area versus small defined mass above clear bright bands
+P0484,different,,Small cysts in bright tissue versus irregular shadowing mass under a thick even layer
+P0485,different,,Small round cyst in bright tissue versus irregular shadowing mass under an even layer
+P0486,different,,Smooth oval dark mass versus small round dark area with a blurred rim; the layers differ
+P0487,different,,Two deep dark areas versus shadowing area with a needle-like line
+P0488,different,,Irregular shadowing mass under a thick even layer versus small cysts in bright tissue
+P0489,different,,Shadowing area with a needle-like line versus measured oval mass at 9 o'clock
+P0490,different,,Two deep dark areas versus one well-defined measured mass; the bands do not match
+P0491,same,unsure,Small cysts in the same kind of bright tissue but no landmark clearly matches
+P0492,different,,Two smooth deep dark areas versus mixed bright and dark mass with a small dark area beside it
+P0493,different,,Two separate deep dark areas versus paired vertical shadows
+P0494,different,,Both shadow but one view has a needle-like oblique line and different bands above
+P0495,same,unsure,Similar size and depth with a very dark lower part and an arched band above but the outline differs
+P0496,same,unsure,Small dark cyst with a fainter area beside it in the same kind of bright tissue but the layers only partly match
+P0497,different,,Measured superficial oval mass versus axillary view without that mass
+P0498,different,,Lobulated mass above clear deep lines versus two separate deep dark areas
+P0499,different,,Axillary tissue without a mass versus superficial round mass at the 8 o'clock position
+P0500,different,,Compact mass with a bright centre versus wide cluster of small dark nodules
+P0501,different,,Irregular shadowing mass under a thick even layer versus small round nodule beside an oblique bright band
+P0502,same,lesion,Same irregular dark mass under the same thick even layer with the same dark cleft at the upper left
+P0503,same,lesion,Same irregular dark mass under the same thick even layer with the same dark cleft at the upper left
+P0504,different,,Superficial nodule above separate shadows versus one broad shadowing mass
+P0505,different,,Small round nodule beside an oblique bright band versus irregular shadowing mass
+P0506,same,unsure,Similar tissue layers and sloping deep line but the two small cysts are visible in one view only
+P0507,same,unsure,Similar pointed shadowing masses with bright tissue beside them but the outline only partly matches
+P0508,different,,Compact dark mass versus two separate deep dark areas; the bands do not match
+P0509,different,,Both shadow but one view has a needle-like oblique line and different bands above
+P0510,same,lesion,Same large shadowing mass with a narrow spike at the top and the same bright tissue and surface bands
+P0511,different,,Measured superficial area above flat muscle layers versus small nodule below a wide fat layer
+P0512,different,,Compact dark mass versus wide irregular mass with bright inclusions; the deep lines differ
+P0513,different,,Irregular shadowing mass under a thick even layer versus small superficial cyst and deep dark area
+P0514,different,,Measured mass without a spike versus shadowing mass with a narrow spike at the top
+P0515,different,,Bright foci on the surface versus dark lobulated mass with a small superficial lobe
+P0516,different,,Irregular mass with angular outline versus large oval mass with a smooth upper border
+P0517,different,,Wide irregular shadow versus small grey nodules above a flat dark layer
+P0518,different,,Round dark mass versus superficial nodule above separate shadows
+P0519,same,unsure,Small dark cyst with a fainter area beside it in the same kind of bright tissue but the layers only partly match
+P0520,different,,Shadowing area with a needle-like line versus small superficial oval nodule above flat muscle layers
+P0521,different,,Single small cyst versus superficial cluster of cysts
+P0522,different,,Small superficial oval nodule above flat muscle layers versus shadowing area with a needle-like line
+P0523,same,lesion,Same large lobulated mass with a bright notch between its lobes and the same very dark lower part at the same depth
+P0524,same,lesion,Same flat oval nodule with the same small cystic cluster beside it at the same depth
+P0525,different,,Two small cysts in the breast versus axillary view on the other side
+P0526,different,,Wide irregular shadow versus branched dark mass with a bright focus
+P0527,different,,Irregular branching mass versus round mass with small nodules beside it and clear deep bands
+P0528,different,,One very large lobulated mass versus two separate deep dark areas
+P0529,same,lesion,Same irregular dark mass under the same thick even layer with the same dark cleft at the upper left
+P0530,different,,Small round dark cyst versus long flat dark layer
+P0531,different,,Both shadow but the surface outline and the bright areas above do not match
+P0532,different,,Single round mass versus wide group of irregular dark areas
+P0533,different,,Both shadow strongly but the bright foci and the bands above do not match
+P0534,different,,Two deep dark areas versus one measured dark mass; the bands do not match
+P0535,different,,Oval dark mass in the gland versus bright superficial area above flat muscle layers
+P0536,different,,Small round nodule above an irregular shadow versus two deep dark areas
+P0537,different,,Small round dark area with a blurred rim versus smooth oval dark mass
+P0538,different,,Single oval cyst versus large round cyst with ducts and a small nodule
+P0539,different,,Both shadow strongly but the upper outline and the bands above differ
+P0540,different,,Irregular shadowing mass versus long flat dark layer above a bright line
+P0541,same,lesion,Same mass under a bulging skin line with the same bright centre and dark rim
+P0542,same,lesion,Same superficial dark mass with the same flat top and the same tissue bands on its right
+P0543,same,lesion,Same irregular dark mass under the same thick even layer with the same dark cleft at the upper left
+P0544,different,,Irregular shadowing mass under a thick even layer versus very small measured nodule
+P0545,different,,Irregular shadowing mass versus long flat dark layer above a bright line

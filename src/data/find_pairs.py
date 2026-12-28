@@ -18,6 +18,8 @@ from torchvision.models import ResNet18_Weights, resnet18
 from src.data.common import ROOT, load_config
 from src.data.issue_list import read_issue_list
 
+WAVE2_SOURCES = ("pixel_correlation", "adjacent_file")  # added by find_pairs_wave2.py
+
 
 def load_gray(path):
     """Load an image as grayscale, with transparency composited on black."""
@@ -113,6 +115,11 @@ def main():
         done = pd.read_csv(review_path, keep_default_na=False)
         if (done[["decision", "note"]] != "").any(axis=None):
             raise SystemExit("pair_review.csv already has answers. Refusing to overwrite it.")
+    candidates_path = ROOT / paths["pair_candidates"]
+    if candidates_path.exists():
+        sources = pd.read_csv(candidates_path, keep_default_na=False)["source"]
+        if sources.isin(WAVE2_SOURCES).any():
+            raise SystemExit("pair_candidates.csv holds wave 2. Refusing to overwrite it.")
 
     manifest = pd.read_csv(ROOT / paths["manifest"], keep_default_na=False)
     manifest = manifest[manifest["is_raw"]].sort_values("image_id", ignore_index=True)

@@ -3,47 +3,60 @@
 import pandas as pd
 import pytest
 
-from src.data.ai_review import choose_audit_pairs, combine_passes, pass_codes, read_ratings
+from src.data.ai_review import (
+    PASSES,
+    WAVES,
+    choose_audit_pairs,
+    combine_passes,
+    combined_audit_pairs,
+    pass_codes,
+    read_ratings,
+    wave_pair_ids,
+)
 from src.data.common import ROOT
 from src.data.review_pairs import CHOICES
 
 
-@pytest.fixture(scope="module")
-def ai(cfg):
-    return pd.read_csv(ROOT / cfg["paths"]["pair_review_ai"], keep_default_na=False)
+def read_ai(cfg, wave):
+    return pd.read_csv(ROOT / cfg["paths"][WAVES[wave][2]], keep_default_na=False)
 
 
-@pytest.fixture(scope="module")
-def pair_ids(cfg):
-    form = pd.read_csv(ROOT / cfg["paths"]["pair_review"], keep_default_na=False)
-    return sorted(form["pair_id"])
-
-
-def test_ai_file_matches_the_ratings(cfg, ai, pair_ids):
+@pytest.mark.parametrize("wave", WAVES)
+def test_ai_file_matches_the_ratings(cfg, wave):
+    ai, pair_ids = read_ai(cfg, wave), wave_pair_ids(cfg, wave)
     assert list(ai.columns) == ["pair_id", "decision", "note", "reason"]
     assert list(ai["pair_id"]) == pair_ids
-    assert set(zip(ai["decision"], ai["note"])) <= set(CHOICES.values())
-    first, repeat = (read_ratings(cfg, name, pair_ids) for name in ("first", "repeat"))
+    first, repeat = (read_ratings(cfg, name, pair_ids, wave) for name in PASSES)
     table, _ = combine_passes(first, repeat)
     expected = [CHOICES[c] for c in table.loc[pair_ids, "choice"]]
     assert list(zip(ai["decision"], ai["note"])) == expected
 
 
-def test_audit_list_has_all_same_pairs_and_no_answers(cfg, ai):
+@pytest.mark.parametrize("wave", WAVES)
+def test_audit_has_all_same_pairs_and_the_different_sample(cfg, wave):
+    ai, params = read_ai(cfg, wave), cfg[WAVES[wave][0]]
     audit = pd.read_csv(ROOT / cfg["paths"]["pair_audit"])
-    assert list(audit.columns) == ["pair_id"] and audit["pair_id"].is_unique
     chosen = ai[ai["pair_id"].isin(audit["pair_id"])]
     assert (chosen["decision"] == "same").sum() == (ai["decision"] == "same").sum()
-    n_different = cfg["ai_review"]["n_audit_different"]
-    assert (chosen["decision"] == "different").sum() == n_different
-    assert list(audit["pair_id"]) == choose_audit_pairs(ai, cfg["ai_review"])
+    assert (chosen["decision"] == "different").sum() == params["n_audit_different"]
+    assert set(chosen["pair_id"]) == set(choose_audit_pairs(ai, params))
 
 
-def test_codes_are_reproducible_and_cover_every_pair(cfg, pair_ids):
-    codes = pass_codes(pair_ids, cfg["ai_review"], "first")
-    assert codes == pass_codes(pair_ids, cfg["ai_review"], "first")
+def test_audit_list_is_mixed_and_holds_no_answers(cfg):
+    audit = pd.read_csv(ROOT / cfg["paths"]["pair_audit"])
+    assert list(audit.columns) == ["pair_id"] and audit["pair_id"].is_unique
+    assert list(audit["pair_id"]) == combined_audit_pairs(cfg)
+    in_wave2 = audit["pair_id"].isin(wave_pair_ids(cfg, 2))
+    assert in_wave2.head(40).any() and not in_wave2.head(40).all()
+
+
+@pytest.mark.parametrize("wave", WAVES)
+def test_codes_are_reproducible_and_cover_every_pair(cfg, wave):
+    pair_ids, params = wave_pair_ids(cfg, wave), cfg[WAVES[wave][0]]
+    codes = pass_codes(pair_ids, params, "first", wave)
+    assert codes == pass_codes(pair_ids, params, "first", wave)
     assert sorted(codes.values()) == pair_ids and list(codes.values()) != pair_ids
-    assert len(pass_codes(pair_ids, cfg["ai_review"], "repeat")) == cfg["ai_review"]["n_repeat"]
+    assert len(pass_codes(pair_ids, params, "repeat", wave)) == params["n_repeat"]
 
 
 def test_inconsistent_answers_become_unsure():
