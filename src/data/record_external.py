@@ -3,6 +3,8 @@
 Pixels are never decoded and no feature is computed. Image headers are read
 for size and mode. Nothing here links a file to its label.
 
+The records were made in Phase 1. Running this again needs FREEZE.json.
+
 Run: python -m src.data.record_external [breast] [busbra]
 """
 
@@ -16,6 +18,7 @@ import pandas as pd
 from PIL import Image
 
 from src.data.common import ROOT, load_config, sha256_file
+from src.data.external import external_root
 
 BREAST_IMAGE = re.compile(r"case\d+\.png")
 BREAST_MASK = re.compile(r"case\d+_(tumor|other\d*)\.png")
@@ -55,7 +58,7 @@ def header_summary(paths):
 def record_breast(cfg):
     """Record BrEaST. Each case has one image and belongs to one patient."""
     paths, spec = cfg["paths"], cfg["external"]["breast"]
-    base = ROOT / paths["breast_root"]
+    base = external_root(cfg, "breast")
     image_files = data_files(ROOT / paths["breast_images"])
     images = [p for p in image_files if BREAST_IMAGE.fullmatch(p.name)]
     masks = [p for p in image_files if BREAST_MASK.fullmatch(p.name)]
@@ -96,7 +99,7 @@ def patient_labels(table, patient_column, class_column):
 def record_busbra(cfg):
     """Record BUS-BRA, or its absence."""
     paths, spec = cfg["paths"], cfg["external"]["busbra"]
-    base = ROOT / paths["busbra_root"]
+    base = external_root(cfg, "busbra")
     files = data_files(base)
     if not files:
         return {"dataset": "BUS-BRA", "status": "not_available"}

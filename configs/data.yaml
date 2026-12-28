@@ -20,6 +20,10 @@ paths:
   ai_ratings: results/phase_1/ai_review
   ai_ratings_wave2: results/phase_1/ai_review/wave_2
   ai_images: results/phase_1/pair_sheets/ai_review
+  groups: data/manifests/groups.csv
+  splits: data/manifests/splits.csv
+  purge: data/manifests/purge.csv
+  freeze: FREEZE.json
   external_manifest: data/manifests/external_{name}.json
   results: results/phase_1
   pair_sheets: results/phase_1/pair_sheets
@@ -75,6 +79,26 @@ ai_review_wave2:
   audit_seed: 707           # choice of audited "different" pairs and order of the whole list
   n_audit_different: 20
   cell: [560, 460]
+
+pair_status:
+  # Left out of the agreement percentages, as Philip decided
+  excluded_from_agreement: [P0196, P0200, P0278]
+
+split:
+  block_size: 10            # group = class + (file number - 1) // block_size of the representative
+  n_folds: 5
+  seeds: [0, 99]            # first and last seed to try, the first accepted one is used
+  # Limits per fold on the clean images, both ends included
+  clean_images: [82, 101]
+  malignant_share: [0.32, 0.38]
+  annotation_share: [0.22, 0.33]
+
+purge:
+  max_file_gap: 2
+  min_clean_train: 250      # stop below this
+  # Philip's estimates of what remains per fold, reported only
+  expected_clean_train: [280, 320]
+  expected_raw_train: [400, 435]
 
 external:
   breast:

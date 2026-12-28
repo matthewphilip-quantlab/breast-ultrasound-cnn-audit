@@ -1,0 +1,46 @@
+{
+  "excluded_from_agreement": [
+    "P0196",
+    "P0200",
+    "P0278"
+  ],
+  "agreement": {
+    "wave_1": {
+      "n_pairs": 83,
+      "n_same_decision": 64,
+      "percent_same_decision": 77.1,
+      "n_same_choice": 38,
+      "percent_same_choice": 45.8
+    },
+    "wave_2": {
+      "n_pairs": 51,
+      "n_same_decision": 37,
+      "percent_same_decision": 72.5,
+      "n_same_choice": 27,
+      "percent_same_choice": 52.9
+    },
+    "all": {
+      "n_pairs": 134,
+      "n_same_decision": 101,
+      "percent_same_decision": 75.4,
+      "n_same_choice": 65,
+      "percent_same_choice": 48.5
+    }
+  },
+  "different_sample": {
+    "wave_1": {
+      "n_sampled": 30,
+      "n_same_by_philip": 17
+    },
+    "wave_2": {
+      "n_sampled": 20,
+      "n_same_by_philip": 12
+    }
+  },
+  "pair_status": {
+    "ragu": 270,
+    "pasti": 250,
+    "beda": 25
+  },
+  "n_not_reviewed": 213
+}

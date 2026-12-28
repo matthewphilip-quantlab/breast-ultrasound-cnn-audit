@@ -1,0 +1,126 @@
+{
+  "split_seed": 1,
+  "n_groups": 61,
+  "largest_group": {
+    "group_id": "benign_block_20",
+    "n_images": 23
+  },
+  "largest_group_share": 0.0355,
+  "group_size_counts": {
+    "1": 2,
+    "2": 1,
+    "4": 2,
+    "5": 3,
+    "6": 1,
+    "7": 2,
+    "8": 5,
+    "9": 5,
+    "10": 18,
+    "11": 6,
+    "12": 4,
+    "13": 1,
+    "14": 3,
+    "18": 1,
+    "19": 1,
+    "20": 2,
+    "21": 1,
+    "22": 1,
+    "23": 2
+  },
+  "clean_images_with_certain_twin": {
+    "all": 141,
+    "philip_only": 47,
+    "known_copies": 102
+  },
+  "certain_pairs_both_clean": 30,
+  "certain_pairs_both_clean_in_one_fold": 17,
+  "certain_pairs_with_two_labels": [
+    {
+      "pair_id": "P0028",
+      "image_id_a": "benign_0042",
+      "image_id_b": "malignant_0051",
+      "source": "issue_list"
+    },
+    {
+      "pair_id": "P0048",
+      "image_id_a": "benign_0085",
+      "image_id_b": "malignant_0052",
+      "source": "issue_list"
+    },
+    {
+      "pair_id": "P0071",
+      "image_id_a": "benign_0131",
+      "image_id_b": "malignant_0051",
+      "source": "issue_list"
+    },
+    {
+      "pair_id": "P0073",
+      "image_id_a": "benign_0164",
+      "image_id_b": "malignant_0052",
+      "source": "issue_list"
+    },
+    {
+      "pair_id": "P0148",
+      "image_id_a": "benign_0333",
+      "image_id_b": "malignant_0077",
+      "source": "issue_list"
+    },
+    {
+      "pair_id": "P0149",
+      "image_id_a": "benign_0333",
+      "image_id_b": "malignant_0078",
+      "source": "issue_list"
+    },
+    {
+      "pair_id": "P0152",
+      "image_id_a": "benign_0399",
+      "image_id_b": "malignant_0093",
+      "source": "issue_list"
+    },
+    {
+      "pair_id": "P0155",
+      "image_id_a": "benign_0406",
+      "image_id_b": "malignant_0094",
+      "source": "issue_list"
+    },
+    {
+      "pair_id": "P0156",
+      "image_id_a": "benign_0433",
+      "image_id_b": "malignant_0145",
+      "source": "issue_list+sha256"
+    },
+    {
+      "pair_id": "P0214",
+      "image_id_a": "benign_0435",
+      "image_id_b": "malignant_0145",
+      "source": "phash"
+    },
+    {
+      "pair_id": "P0230",
+      "image_id_a": "benign_0406",
+      "image_id_b": "malignant_0093",
+      "source": "phash"
+    },
+    {
+      "pair_id": "P0277",
+      "image_id_a": "benign_0399",
+      "image_id_b": "malignant_0094",
+      "source": "phash"
+    },
+    {
+      "pair_id": "P0476",
+      "image_id_a": "benign_0179",
+      "image_id_b": "malignant_0009",
+      "source": "pixel_correlation"
+    }
+  ],
+  "purge_rows_by_reason": {
+    "pair_ragu": 233,
+    "adjacent_number": 174,
+    "pair_ragu+adjacent_number": 33,
+    "pair_pasti+pair_ragu": 19,
+    "pair_pasti": 16,
+    "pair_pasti+pair_ragu+adjacent_number": 5,
+    "pair_pasti+adjacent_number": 2
+  }
+}

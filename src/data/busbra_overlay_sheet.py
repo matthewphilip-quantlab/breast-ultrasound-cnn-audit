@@ -12,6 +12,7 @@ import random
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 from src.data.common import ROOT, load_config
+from src.data.external import external_root
 
 
 def draw_overlay_sheet(paths, columns, cell):
@@ -36,6 +37,7 @@ def draw_overlay_sheet(paths, columns, cell):
 def main():
     """Sample images with a fixed seed and save the sheet."""
     cfg = load_config()
+    external_root(cfg, "busbra")  # fails without FREEZE.json
     spec = cfg["external"]["busbra"]["overlay_sheet"]
     images = sorted((ROOT / cfg["paths"]["busbra_images"]).glob("*.png"))
     chosen = random.Random(spec["seed"]).sample(images, spec["n_images"])

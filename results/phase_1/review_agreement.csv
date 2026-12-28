@@ -1,0 +1,9 @@
+wave,ai,copy,lesion,unsure,different
+1,copy,0,0,0,0
+1,lesion,7,20,7,0
+1,unsure,2,10,8,2
+1,different,0,1,16,13
+2,copy,0,0,0,0
+2,lesion,0,8,6,0
+2,unsure,0,4,11,2
+2,different,1,2,9,8
