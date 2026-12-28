@@ -136,3 +136,11 @@ def test_calibration_curve_uses_every_image_once():
     assert np.average(curve["observed_malignant"], weights=curve["n_images"]) == pytest.approx(
         table["y"].mean()
     )
+
+
+def test_calibration_curve_keeps_equal_probabilities_together():
+    table = pd.DataFrame({"probability": [0.3] * 6 + [0.6] * 4, "y": [0, 0, 0, 1, 1, 1, 0, 1, 1, 1]})
+    curve = calibration_curve(table, 10)
+    assert curve["n_images"].tolist() == [6, 4]
+    assert np.allclose(curve["mean_predicted"], [0.3, 0.6])
+    assert np.allclose(curve["observed_malignant"], [0.5, 0.75])

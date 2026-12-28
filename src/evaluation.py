@@ -186,20 +186,21 @@ def fold_table(table):
 
 
 def calibration_curve(table, n_bins):
-    """Return mean prediction and malignant share in equally filled bins."""
-    ordered = table.sort_values(["probability", "image_id"])
-    rows = []
-    for i, index in enumerate(np.array_split(np.arange(len(ordered)), n_bins)):
-        part = ordered.iloc[index]
-        rows.append(
-            {
-                "bin": i,
-                "n_images": len(part),
-                "mean_predicted": part["probability"].mean(),
-                "observed_malignant": part["y"].mean(),
-            }
-        )
-    return pd.DataFrame(rows)
+    """Return mean prediction and malignant share in about equally filled bins.
+
+    Images with the same probability always share a bin, so ties can give fewer
+    bins. Splitting them would need an arbitrary order.
+    """
+    rank = table["probability"].rank(method="min").astype(int) - 1
+    grouped = table.groupby(rank * n_bins // len(table))
+    curve = pd.DataFrame(
+        {
+            "n_images": grouped.size(),
+            "mean_predicted": grouped["probability"].mean(),
+            "observed_malignant": grouped["y"].mean(),
+        }
+    ).reset_index(drop=True)
+    return curve.rename_axis("bin").reset_index()
 
 
 def plot_calibration(curves, path):
