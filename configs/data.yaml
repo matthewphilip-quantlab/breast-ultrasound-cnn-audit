@@ -43,6 +43,7 @@ pairs:
   pairs_per_sheet: 5
   sheet_cell: [560, 420]    # width, height of one image cell in pixels
   display_seed: 0           # random left/right order on the sheets
+  review_port: 8765         # local review tool, 127.0.0.1 only
 
 external:
   breast:
