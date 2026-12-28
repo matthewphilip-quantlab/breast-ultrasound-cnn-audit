@@ -1,8 +1,8 @@
 # PRD: Klasifikasi USG Payudara, Audit Kebocoran dan Generalisasi
 
-**Versi:** 1.0-draf (28 Desember 2026)
-**Status:** desain dan pengecekan data. Belum ada model yang dilatih, jadi belum ada hasil.
-**Dikunci:** setelah masukan ahli masuk dan sebelum Phase 2 dimulai. Setelah dikunci, setiap perubahan dicatat di `DECISIONS.md` beserta alasannya.
+**Versi:** 1.0 (28 Desember 2026)
+**Status:** terkunci (tag `prd-v1`). Dikunci sebelum ada model yang dilatih, jadi belum ada hasil.
+**Perubahan setelah dikunci:** rincian H3 masih boleh diubah karena masukan ahli sampai Phase 5 dimulai. Setiap perubahan dicatat di `DECISIONS.md` beserta alasannya.
 
 ## 1. Tujuan
 
@@ -22,7 +22,7 @@ Skor tinggi bukan tujuan. Hasil yang jelek tetap dilaporkan. Ini proyek portofol
 | Dipakai | 457 gambar: 296 jinak, 161 ganas | 1.064 pasien: 722 jinak, 342 ganas | 252 gambar: 154 jinak, 98 ganas |
 | ID pasien | Tidak ada | Ada (diverifikasi di Phase 1) | Ada, satu gambar per pasien |
 | Asal label | Tidak dijelaskan di makalahnya | Biopsi | 197 biopsi, 55 pemantauan lanjutan |
-| Teks atau garis ukur | 125 dari 457 gambar | Ada di 49 dari 50 gambar sampel acak, diperiksa Philip | Sudah disaring, tidak ada |
+| Teks atau garis ukur | 125 dari 457 gambar | Ada di 49 dari 50 gambar sampel acak, dihitung oleh Claude (chat) dari lembar yang dikirim Philip | Sudah disaring, tidak ada |
 
 ### Pembersihan BUSI
 
@@ -162,7 +162,7 @@ CI memakai bootstrap 2.000 kali. Unitnya kelompok di BUSI dan pasien di data lua
 
 ## 6. Penguncian data luar
 
-1. BUS-BRA dan BrEaST hanya boleh dicatat jumlah, checksum, ukuran, dan format filenya di Phase 1. Pengecualiannya satu lembar 50 gambar acak BUS-BRA tanpa label, yang diperiksa Philip untuk mencari teks atau garis ukur.
+1. BUS-BRA dan BrEaST hanya boleh dicatat jumlah, checksum, ukuran, dan format filenya di Phase 1. Pengecualiannya satu lembar 50 gambar acak BUS-BRA tanpa label untuk mencari teks atau garis ukur. Lembar itu dikirim Philip dan dihitung oleh Claude (chat).
 2. Setelah itu Philip memindahkannya ke tempat yang tidak bisa diakses Claude Code.
 3. Sebelum dibuka, yang dibekukan dan di-push ke GitHub: bobot model (checksum), threshold, preprocessing, kalibrasi, dan skrip evaluasi. Commit diberi tag `freeze-v1`.
 4. Tiap data luar dinilai **satu kali**. Jika ada bug teknis, perbaikannya dicatat, dan hasil sebelum dan sesudahnya sama-sama dilaporkan.
@@ -170,6 +170,7 @@ CI memakai bootstrap 2.000 kali. Unitnya kelompok di BUSI dan pasien di data lua
 ## 7. Keterbatasan
 
 - BUSI tidak punya ID pasien, jadi pasien yang sama mungkin ada di dua fold.
+- Rantai kembaran terpanjang berisi 17 gambar dan mungkin tidak semuanya benjolan yang sama. Akibatnya, efek H1 bisa terlihat lebih kecil dari yang sebenarnya.
 - Data latihnya kecil.
 - Asal label BUSI tidak dijelaskan.
 - Penyebab penurunan di data luar tidak bisa dipisahkan.
