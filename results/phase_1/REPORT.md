@@ -2,7 +2,7 @@
 
 **Untuk apa:** memastikan data yang dipakai benar, lalu membagi BUSI menjadi 5 fold tanpa kembaran yang diketahui menyeberang dari gambar uji ke data latih.
 
-**Status:** selesai (Bagian A dan B). Belum ada model yang dilatih dan tidak ada yang di-push. Phase 2 belum dimulai.
+**Status:** selesai dan lulus audit Philip. Laporan ini sudah memuat perapian setelah audit. Belum ada model yang dilatih dan tidak ada yang di-push. Phase 2 belum dimulai.
 
 ## Kriteria lulus
 
@@ -15,8 +15,8 @@
 | Syarat tambahan Bagian B | Hasil | Bukti |
 |---|---|---|
 | Fold seimbang, seed 0–99 | Lulus | Seed 1. Seed 0 tidak memenuhi syarat |
-| Minimal 250 gambar bersih untuk melatih | Lulus | Terkecil 283, di fold 2 |
-| Tidak ada pasangan pasti, ragu, atau nomor berdekatan antara gambar uji dan data latih | Lulus | 3 tes di `test_splits.py` |
+| Minimal 250 gambar bersih untuk melatih | Lulus | Terkecil 276, di fold 2 |
+| Tidak ada pasangan pasti, kembaran berantai, pasangan ragu, atau nomor berdekatan antara gambar uji dan data latih | Lulus | 4 tes di `test_splits.py` |
 | Hasil identik saat dijalankan ulang | Lulus | `test_rebuild_is_identical` dan `test_merging_again_changes_nothing` |
 | Pembaca data luar gagal tanpa `FREEZE.json` | Lulus | `src/data/external.py`. Skrip pencatat Phase 1 juga dikunci |
 
@@ -72,15 +72,31 @@ Data latih sebelum dan sesudah pengecualian:
 
 | Fold | Mentah sebelum | Mentah sesudah | Bersih sebelum | Bersih sesudah | Ganas bersih sesudah |
 |---|---|---|---|---|---|
-| 0 | 522 | 431 | 371 | 313 | 102 |
-| 1 | 513 | 404 | 361 | 291 | 105 |
-| 2 | 515 | 416 | 360 | 283 | 87 |
-| 3 | 518 | 435 | 372 | 316 | 105 |
-| 4 | 520 | 420 | 364 | 300 | 95 |
+| 0 | 522 | 429 | 371 | 311 | 100 |
+| 1 | 513 | 395 | 361 | 282 | 96 |
+| 2 | 515 | 409 | 360 | 276 | 80 |
+| 3 | 518 | 430 | 372 | 311 | 100 |
+| 4 | 520 | 414 | 364 | 294 | 89 |
 
-Semua fold berada di dalam perkiraan Philip (280–320 bersih, 400–435 mentah).
+Angka ini sudah memasukkan kembaran berantai. Dua angka sekarang sedikit di bawah perkiraan awal Philip (280–320 bersih, 400–435 mentah): 276 gambar bersih di fold 2 dan 395 gambar mentah di fold 1. Batas berhenti 250 tidak tersentuh.
 
-`purge.csv` berisi 482 baris. Sebanyak 233 baris dikeluarkan hanya karena pasangan ragu, dan baris inilah yang dikembalikan di tes sensitivitas yang baru.
+`purge.csv` berisi 511 baris, naik 29 dari 482. Alasan `pair_pasti_chain` muncul di 55 baris, dan 26 di antaranya sebelumnya sudah dikeluarkan karena alasan lain. Sebanyak 211 baris dikeluarkan hanya karena pasangan ragu, dan baris inilah yang dikembalikan di tes sensitivitas.
+
+#### B3a. Kembaran di skenario A
+
+Dari `scenario_a_report.csv`. Gambar bersih yang juga ada di fold uji itu tidak ditambahkan.
+
+| Fold | Kembaran ditambahkan | Jinak | Ganas | Dari fold uji (bukan gambar bersih) | Dari fold lain | Gambar uji | Gambar uji yang punya kembaran di A |
+|---|---|---|---|---|---|---|---|
+| 0 | 41 | 27 | 14 | 27 | 14 | 86 | 33 |
+| 1 | 47 | 18 | 29 | 22 | 25 | 96 | 24 |
+| 2 | 47 | 19 | 28 | 22 | 25 | 97 | 26 |
+| 3 | 49 | 29 | 20 | 35 | 14 | 85 | 31 |
+| 4 | 38 | 18 | 20 | 19 | 19 | 93 | 21 |
+| Total | | | | | | 457 | **135** |
+
+- 135 gambar uji punya kembaran di A, di atas batas 20 untuk H1. Enam gambar uji lain hanya punya kembaran yang juga gambar uji di fold yang sama, jadi tidak punya kembaran di A.
+- Rantai terpanjang berisi 17 gambar, semuanya ganas.
 
 #### B4. Pasangan pasti yang labelnya berbeda
 
@@ -96,8 +112,8 @@ Hanya dua yang memuat gambar bersih: P0214 (`benign_0435` dan `malignant_0145`) 
 #### pytest
 
 ```
-..........................................................               [100%]
-58 passed in 7.01s
+..............................................................           [100%]
+62 passed in 7.52s
 ```
 
 ### Bagian A
@@ -255,8 +271,8 @@ Audit menemukan pasangan benjolan sama yang tidak masuk daftar 200, jadi Philip 
 
 ## Yang tidak sesuai harapan
 
-1. **Skenario A bisa memasukkan gambar uji ke data latih.** Ada 30 gambar uji yang kembaran pastinya juga gambar uji di fold yang sama. Dengan definisi A yang sekarang, kembaran itu ikut dilatih dan juga ikut dinilai. Untuk 15 dari 30 gambar itu, semua kembarannya seperti ini.
-2. **Kembaran berantai tidak dikeluarkan.** Jika A kembar dengan B dan B kembar dengan C, tetapi A–C tidak tercatat, C bisa tetap di data latih saat A diuji. Ini terjadi pada 29 baris (gabungan fold dan gambar). Desainnya memang hanya mengeluarkan pasangan langsung.
+1. Rantai kembaran pasti bisa panjang. Yang terpanjang berisi 17 gambar ganas, jadi satu gambar uji di rantai itu mengeluarkan sampai 16 gambar lain dari data latih. Rantai sepanjang itu mungkin tidak semuanya benjolan yang sama, karena tiap mata rantai dinilai terpisah.
+2. Power penentu H2 yang baru lebih rendah: 48–64% jika selisih aslinya 0,07. Jadi hasil "tidak terbukti" cukup mungkin.
 3. Philip lebih sering ragu daripada Claude: 25 dari 50 sampel yang dijawab `different` oleh Claude dijawab `unsure` oleh Philip.
 4. Proporsi gambar bertulisan di fold 0 adalah 32,6%, dekat dengan batas atas 33%.
 5. `benign_0433` dan `malignant_0145` adalah file yang identik sampai ke byte, tetapi labelnya berbeda. Keduanya sudah dibuang sebagai label bertentangan.
@@ -270,9 +286,9 @@ Audit menemukan pasangan benjolan sama yang tidak masuk daftar 200, jadi Philip 
 
 ## Butuh keputusan Philip
 
-1. **Skenario A:** apakah kembaran yang juga gambar uji di fold yang sama ikut ditambahkan? Saran Claude: tidak, supaya A mengukur kebocoran dari kembaran dan bukan dari gambar uji itu sendiri. Akibatnya, 15 gambar uji tidak lagi punya kembaran di A. Perlu diputuskan sebelum PRD dikunci.
-2. **`PHASES.md`, Phase 4** masih menyebut "split blok", padahal tes itu sudah diganti. File ini tidak diubah karena tidak diminta.
-3. **Teks di BUS-BRA:** dampaknya terhadap H2 masih menunggu keputusan dari Bagian A.
+Tidak ada untuk Phase 1. Langkah berikutnya di `PHASES.md` adalah gerbang kunci PRD: masukan ahli, lalu tag `prd-v1` setelah Philip menyetujui.
+
+Keputusan setelah audit sudah tercatat di `DECISIONS.md`: kembaran berantai, isi skenario A, tes sensitivitas di Phase 4, dan penentu H2.
 
 ## Commit
 
@@ -281,5 +297,7 @@ Audit menemukan pasangan benjolan sama yang tidak masuk daftar 200, jadi Philip 
 | `f2af691` | Jawaban digabung, lalu kelompok, split, daftar pengecualian, dan tes |
 | `e4a9472` | Pembaruan `PRD.md` dan `CLAUDE.md` |
 | `976d683` | Hitungan kasus yang belum tertutup aturan pasangan |
+| `896ca64` | Laporan sebelum audit |
+| `1e34f51` | Perapian setelah audit: kembaran berantai, skenario A, penentu H2, dan `PHASES.md` |
 
 Commit Bagian A: `896537f` sampai `3239d34`. Laporan ini masuk di commit sesudahnya.
