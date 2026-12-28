@@ -1,0 +1,47 @@
+# Paths are relative to the repository root.
+paths:
+  busi_root: data/raw/busi
+  busi_issue_list: data/raw/busi_issues/dataset_comment_list.csv
+  breast_root: data/external/breast
+  breast_images: data/external/breast/BrEaST-Lesions_USG-images_and_masks
+  breast_clinical: data/external/breast/BrEaST-Lesions-USG-clinical-data-Dec-15-2023.xlsx
+  busbra_root: data/external/busbra
+  manifest: data/manifests/manifest_busi.csv
+  pair_candidates: data/manifests/pair_candidates.csv
+  pair_review: data/manifests/pair_review.csv
+  external_manifest: data/manifests/external_{name}.json
+  results: results/phase_1
+  pair_sheets: results/phase_1/pair_sheets
+
+busi:
+  classes: [benign, malignant, normal]
+  raw_classes: [benign, malignant]
+  # Objection value in the issue list -> removal reason in the manifest
+  objections:
+    axilla: axilla
+    needle: needle
+    multiclass: label_conflict
+
+# Expected counts from PRD.md section 2. Never edit these to match the data.
+expected:
+  benign: {original: 437, duplicate: 103, axilla: 28, needle: 0, label_conflict: 10, clean: 296, clean_no_annotation: 205}
+  malignant: {original: 210, duplicate: 22, axilla: 15, needle: 5, label_conflict: 7, clean: 161, clean_no_annotation: 127}
+  normal: {original: 133}
+  total_raw: 647
+  total_clean: 457
+
+pairs:
+  phash_size: 16            # 16 x 16 = 256 bits
+  embedding_weights: IMAGENET1K_V1
+  input_size: 224
+  batch_size: 64
+  n_review: 200
+  pairs_per_sheet: 5
+  sheet_cell: [560, 420]    # width, height of one image cell in pixels
+  display_seed: 0           # random left/right order on the sheets
+
+external:
+  breast:
+    expected: {images: 256, benign: 154, malignant: 98, normal: 4}
+    class_column: Classification
+    patient_id_column: CaseID

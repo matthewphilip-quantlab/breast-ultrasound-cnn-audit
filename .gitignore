@@ -1,0 +1,27 @@
+# Data: never commit images, masks or archives
+Data Download/
+data/raw/
+data/external/
+
+# Result images (tables are committed, images are not)
+results/**/*.png
+results/**/*.jpg
+results/**/pair_sheets/
+
+# Model weights and embeddings
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+
+# System
+.DS_Store
