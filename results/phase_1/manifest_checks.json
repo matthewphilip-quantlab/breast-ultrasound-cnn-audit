@@ -1,0 +1,123 @@
+{
+  "copy_sets_with_raw_images": 126,
+  "copy_sets_without_clean_image": 24,
+  "copy_sets_without_clean_image_by_objection": {
+    "axilla": 16,
+    "multiclass": 8
+  },
+  "sets_without_clean_image": [
+    [
+      "benign_0042",
+      "benign_0131",
+      "malignant_0051"
+    ],
+    [
+      "benign_0085",
+      "benign_0164",
+      "malignant_0052"
+    ],
+    [
+      "benign_0199",
+      "benign_0248"
+    ],
+    [
+      "benign_0205",
+      "benign_0262"
+    ],
+    [
+      "benign_0207",
+      "benign_0256"
+    ],
+    [
+      "benign_0210",
+      "benign_0298"
+    ],
+    [
+      "benign_0217",
+      "benign_0268"
+    ],
+    [
+      "benign_0218",
+      "benign_0296"
+    ],
+    [
+      "benign_0223",
+      "benign_0257"
+    ],
+    [
+      "benign_0225",
+      "benign_0292",
+      "benign_0293"
+    ],
+    [
+      "benign_0228",
+      "benign_0306"
+    ],
+    [
+      "benign_0233",
+      "benign_0299"
+    ],
+    [
+      "benign_0235",
+      "benign_0294"
+    ],
+    [
+      "benign_0236",
+      "benign_0247"
+    ],
+    [
+      "benign_0269",
+      "normal_0001"
+    ],
+    [
+      "benign_0333",
+      "malignant_0077",
+      "malignant_0078"
+    ],
+    [
+      "benign_0399",
+      "malignant_0093"
+    ],
+    [
+      "benign_0406",
+      "malignant_0094"
+    ],
+    [
+      "benign_0433",
+      "malignant_0145"
+    ],
+    [
+      "benign_0437",
+      "normal_0034"
+    ],
+    [
+      "malignant_0011",
+      "malignant_0113"
+    ],
+    [
+      "malignant_0012",
+      "malignant_0110"
+    ],
+    [
+      "malignant_0013",
+      "malignant_0109"
+    ],
+    [
+      "malignant_0027",
+      "malignant_0028"
+    ]
+  ],
+  "file_problems": {},
+  "image_modes": {
+    "RGB": 780
+  },
+  "images_with_multiple_masks": 17,
+  "width_range_all_780": [
+    190,
+    1048
+  ],
+  "height_range_all_780": [
+    310,
+    719
+  ]
+}
