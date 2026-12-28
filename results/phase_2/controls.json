@@ -1,0 +1,12 @@
+{
+  "label_shuffle_mean_auroc": 0.501664866557247,
+  "label_shuffle_sd": 0.04502415817660787,
+  "label_shuffle_min_max": [
+    0.40107409275929856,
+    0.6292160453562011
+  ],
+  "label_shuffle_passed": true,
+  "largest_difference_from_sklearn": 2.220446049250313e-16,
+  "image_size_auroc": 0.5045502967555248,
+  "image_size_above_limit": false
+}

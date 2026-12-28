@@ -1,0 +1,98 @@
+{
+  "commit": "acdeb82d2594cdad4627fa04d6661a6d232aa16f",
+  "config": {
+    "results": "results/phase_2",
+    "preprocess": {
+      "input_size": 224,
+      "weights": "IMAGENET1K_V1"
+    },
+    "resnet": {
+      "batch_size": 64
+    },
+    "texture": {
+      "histogram_bins": 32,
+      "glcm_levels": 32,
+      "glcm_distances": [
+        1,
+        2,
+        4
+      ],
+      "glcm_angles_deg": [
+        0,
+        45,
+        90,
+        135
+      ],
+      "glcm_properties": [
+        "contrast",
+        "dissimilarity",
+        "homogeneity",
+        "energy",
+        "correlation"
+      ],
+      "lbp": [
+        [
+          8,
+          1
+        ],
+        [
+          16,
+          2
+        ]
+      ]
+    },
+    "classifier": {
+      "c_grid": [
+        0.001,
+        0.01,
+        0.1,
+        1
+      ],
+      "inner_folds": 3,
+      "inner_seed": 0,
+      "max_iter": 10000,
+      "tol": 1e-06
+    },
+    "evaluation": {
+      "n_bootstrap": 2000,
+      "bootstrap_seed": 0,
+      "confidence": 0.95,
+      "calibration_bins": 10
+    },
+    "label_shuffle": {
+      "baseline": "resnet18_frozen",
+      "n_shuffles": 100,
+      "seed": 0,
+      "accepted_mean_auroc": [
+        0.45,
+        0.55
+      ]
+    },
+    "size_shortcut_auroc": 0.65
+  },
+  "sha256": {
+    "splits": "3c57af4666b8ddf9b79f3c0379fc2de85ddcce23a219f3ccf9a1bf4b810503d5",
+    "purge": "a829425a89ad8f408fe01c4ecd2c14785f9b8c16b136377c651a772dc166d18f",
+    "manifest": "83b1efbdb075b97d494ef62b4f2fcf117225c38be8472c034f1a0d0d25b93924",
+    "resnet18_weights": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  },
+  "n_features": {
+    "image_size": 4,
+    "texture": 75,
+    "resnet18_frozen": 512,
+    "has_annotation": 1
+  },
+  "python": "3.13.9",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "device": "cpu",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pillow": "13.0.0",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.16.0",
+    "torchvision": "0.29.2"
+  }
+}

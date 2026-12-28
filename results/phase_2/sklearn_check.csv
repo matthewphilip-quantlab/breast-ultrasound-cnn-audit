@@ -1,0 +1,11 @@
+baseline,subset,auroc,auprc,brier
+prevalence,all_clean,0.0,0.0,2.7755575615628914e-17
+prevalence,no_annotation,0.0,0.0,0.0
+image_size,all_clean,0.0,0.0,2.7755575615628914e-17
+image_size,no_annotation,0.0,0.0,5.551115123125783e-17
+texture,all_clean,0.0,0.0,2.7755575615628914e-17
+texture,no_annotation,0.0,2.220446049250313e-16,0.0
+resnet18_frozen,all_clean,0.0,0.0,0.0
+resnet18_frozen,no_annotation,1.1102230246251565e-16,0.0,2.7755575615628914e-17
+has_annotation,all_clean,0.0,0.0,0.0
+has_annotation,no_annotation,0.0,0.0,5.551115123125783e-17
