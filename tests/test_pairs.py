@@ -27,9 +27,11 @@ def test_pairs_are_unique_and_raw(pairs, manifest):
     assert set(pairs["image_id_a"]) | set(pairs["image_id_b"]) <= raw
 
 
-def test_known_pairs_are_same(pairs):
+def test_known_pairs_are_same_copies(pairs):
     known = pairs["source"].str.contains("issue_list|sha256")
     assert (pairs.loc[known, "decision"] == "same").all()
+    assert (pairs.loc[known, "pair_type"] == "copy").all()
+    assert set(pairs["pair_type"]) <= {"", "copy", "lesion", "unsure"}
 
 
 def test_review_form_is_blind_and_complete(cfg, pairs, review):
@@ -38,6 +40,7 @@ def test_review_form_is_blind_and_complete(cfg, pairs, review):
     assert list(review["pair_id"]) == list(pairs.loc[~known, "pair_id"])
     assert len(review) == cfg["pairs"]["n_review"]
     assert set(review["decision"]) <= {"", "same", "different"}
+    assert set(review["note"]) <= {"", "copy", "lesion", "unsure"}
 
 
 def test_ranking_puts_identical_images_first():

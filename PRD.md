@@ -37,7 +37,7 @@ Istilah yang dipakai di seluruh dokumen:
 
 - **Data mentah:** 647 gambar jinak dan ganas sebelum dibersihkan.
 - **Data bersih:** 457 gambar setelah dibersihkan.
-- **Kembaran:** gambar lain di kelompok yang sama, yaitu salinan atau gambar yang hampir identik.
+- **Kembaran:** gambar lain di kelompok yang sama, yaitu salinan, gambar hampir identik, atau gambar berbeda dari benjolan yang tampak sama.
 - **Kelompok:** kumpulan gambar yang saling kembar. Ini bukan jaminan "satu benjolan" atau "satu pasien".
 
 Kelas normal tidak dipakai karena BrEaST hanya punya 4 gambar normal.

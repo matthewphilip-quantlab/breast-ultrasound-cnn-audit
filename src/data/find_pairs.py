@@ -131,6 +131,7 @@ def main():
 
     known_table = table[is_known].sort_values(["image_id_a", "image_id_b"]).copy()
     known_table["decision"] = "same"
+    known_table["pair_type"] = "copy"
     review = table[~is_known].head(params["n_review"]).copy()
     review["source"] = np.select(
         [review["rank_hash"] < review["rank_cosine"], review["rank_hash"] > review["rank_cosine"]],
@@ -138,9 +139,11 @@ def main():
         default="phash+embedding",
     )
     review["decision"] = ""
+    review["pair_type"] = ""  # copied later from the note column of the review form
     pairs = pd.concat([known_table, review], ignore_index=True)
     pairs.insert(0, "pair_id", [f"P{i:04d}" for i in range(1, len(pairs) + 1)])
-    columns = ["pair_id", "image_id_a", "image_id_b", "source", "hash_distance", "cosine", "decision"]
+    columns = ["pair_id", "image_id_a", "image_id_b", "source", "hash_distance", "cosine"]
+    columns += ["decision", "pair_type"]
     pairs[columns].to_csv(ROOT / paths["pair_candidates"], index=False, lineterminator="\n")
 
     review = pairs[pairs["decision"] == ""]
