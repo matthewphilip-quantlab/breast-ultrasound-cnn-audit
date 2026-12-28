@@ -114,6 +114,11 @@
       "source": "pixel_correlation"
     }
   ],
+  "leakage_checks": {
+    "test_images_with_a_twin_in_the_same_test_set": 30,
+    "test_images_whose_twins_are_all_in_the_same_test_set": 15,
+    "training_rows_linked_to_a_test_image_only_by_a_chain_of_certain_pairs": 29
+  },
   "purge_rows_by_reason": {
     "pair_ragu": 233,
     "adjacent_number": 174,

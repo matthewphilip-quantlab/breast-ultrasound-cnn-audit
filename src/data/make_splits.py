@@ -212,6 +212,28 @@ def twin_summary(raw, groups, splits, pairs):
     }
 
 
+def leakage_checks(splits, purge, pairs):
+    """Count cases that the pair rules leave open, for the report only."""
+    fold = splits.set_index("image_id")["fold"]
+    clean = set(splits.loc[splits["is_clean"], "image_id"])
+    certain = pairs[pairs["pair_status"] == CERTAIN]
+    graph = nx.Graph(list(zip(certain["image_id_a"], certain["image_id_b"])))
+    purged = set(zip(purge["fold"], purge["image_id"]))
+    with_test_twin, only_test_twins, chained = 0, 0, set()
+    for test in sorted(clean & set(graph)):
+        is_test = [twin in clean and fold[twin] == fold[test] for twin in graph[test]]
+        with_test_twin += any(is_test)
+        only_test_twins += all(is_test)
+        for other in nx.node_connected_component(graph, test):
+            if fold[other] != fold[test] and (fold[test], other) not in purged:
+                chained.add((fold[test], other))
+    return {
+        "test_images_with_a_twin_in_the_same_test_set": with_test_twin,
+        "test_images_whose_twins_are_all_in_the_same_test_set": only_test_twins,
+        "training_rows_linked_to_a_test_image_only_by_a_chain_of_certain_pairs": len(chained),
+    }
+
+
 def main():
     """Write the three tables and the summaries, unless a stop rule applies."""
     cfg = load_config()
@@ -225,6 +247,7 @@ def main():
     purge = make_purge(raw, groups, splits, pairs, cfg["purge"]["max_file_gap"])
     report = fold_report(splits, purge)
     summary = {"split_seed": seed, **twin_summary(raw, groups, splits, pairs)}
+    summary["leakage_checks"] = leakage_checks(splits, purge, pairs)
     summary["purge_rows_by_reason"] = purge["reason"].value_counts().to_dict()
     print(fold_balance(splits).round(4).to_string())
     print(report.to_string(index=False))
