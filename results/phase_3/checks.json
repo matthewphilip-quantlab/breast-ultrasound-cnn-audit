@@ -1,0 +1,51 @@
+{
+  "commit": "afe73600543d33872682049df98a43c35ffb5855",
+  "memorise": {
+    "resnet18_last_block": {
+      "loss_first_epoch": 0.6625324487686157,
+      "loss_after_training": 6.222081297060517e-05,
+      "passed": true
+    },
+    "resnet18_all": {
+      "loss_first_epoch": 0.6090425848960876,
+      "loss_after_training": 3.992031319490818e-05,
+      "passed": true
+    },
+    "efficientnet_b0_last_block": {
+      "loss_first_epoch": 0.6852484941482544,
+      "loss_after_training": 0.0007831070116679754,
+      "passed": true
+    },
+    "efficientnet_b0_all": {
+      "loss_first_epoch": 0.7324553728103638,
+      "loss_after_training": 0.00038669427450864035,
+      "passed": true
+    }
+  },
+  "repeat": {
+    "resnet18": {
+      "largest_logit_difference": 0.0,
+      "largest_absolute_logit": 13.245502471923828,
+      "n_fit": 207,
+      "n_held_out": 104,
+      "seconds": [
+        45.5,
+        47.7
+      ],
+      "seconds_per_step": 0.2648523518556936
+    },
+    "efficientnet_b0": {
+      "largest_logit_difference": 0.0,
+      "largest_absolute_logit": 8.253829002380371,
+      "n_fit": 207,
+      "n_held_out": 104,
+      "seconds": [
+        66.6,
+        72.3
+      ],
+      "seconds_per_step": 0.40185613796735803
+    }
+  },
+  "estimated_hours": 2.6784008241459487,
+  "passed": true
+}

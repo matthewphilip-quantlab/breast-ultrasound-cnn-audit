@@ -1,0 +1,11 @@
+architecture,fold,learning_rate,scope,mean_inner_auroc
+resnet18,0,0.0003,all,0.92342404202
+resnet18,1,0.0003,all,0.907885146554
+resnet18,2,0.0003,all,0.910668818361
+resnet18,3,0.0003,all,0.940503508275
+resnet18,4,0.0003,last_block,0.920274421613
+efficientnet_b0,0,0.0003,all,0.929242625492
+efficientnet_b0,1,0.0001,all,0.911458148587
+efficientnet_b0,2,0.0003,all,0.904445554446
+efficientnet_b0,3,0.0003,all,0.920722014798
+efficientnet_b0,4,0.0003,last_block,0.929032869186
