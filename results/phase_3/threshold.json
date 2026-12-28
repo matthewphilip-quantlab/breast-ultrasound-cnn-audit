@@ -1,0 +1,60 @@
+{
+  "architecture": "resnet18",
+  "rule": "malignant if logit >= threshold; highest threshold with sensitivity >= 0.9 on the out-of-fold logits (mean of the seeds)",
+  "threshold_logit": -2.7574723958969116,
+  "threshold_probability": 0.05966602196432945,
+  "operating_point": {
+    "all_clean": {
+      "sensitivity": {
+        "estimate": 0.9006211180124224,
+        "ci_low": 0.8292644334671194,
+        "ci_high": 0.9523809523809523,
+        "n_correct": 145,
+        "n_images": 161
+      },
+      "specificity": {
+        "estimate": 0.8614864864864865,
+        "ci_low": 0.8095195272353546,
+        "ci_high": 0.9075920729015576,
+        "n_correct": 255,
+        "n_images": 296
+      }
+    },
+    "no_annotation": {
+      "sensitivity": {
+        "estimate": 0.9606299212598425,
+        "ci_low": 0.937984496124031,
+        "ci_high": 0.984251968503937,
+        "n_correct": 122,
+        "n_images": 127
+      },
+      "specificity": {
+        "estimate": 0.8731707317073171,
+        "ci_low": 0.8215920523138833,
+        "ci_high": 0.9178820816864295,
+        "n_correct": 179,
+        "n_images": 205
+      }
+    },
+    "with_annotation": {
+      "sensitivity": {
+        "estimate": 0.6764705882352942,
+        "ci_low": 0.5,
+        "ci_high": 0.896551724137931,
+        "n_correct": 23,
+        "n_images": 34
+      },
+      "specificity": {
+        "estimate": 0.8351648351648352,
+        "ci_low": 0.7578947368421053,
+        "ci_high": 0.907237231899514,
+        "n_correct": 76,
+        "n_images": 91
+      }
+    }
+  },
+  "recalibration": {
+    "intercept": 0.10181322024015148,
+    "slope": 0.4784081831609448
+  }
+}

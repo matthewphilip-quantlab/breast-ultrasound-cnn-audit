@@ -1,0 +1,7 @@
+model,subset,auroc,auprc,brier
+resnet18,all_clean,0.0,0.0,1.3877787807814457e-17
+resnet18,no_annotation,0.0,2.220446049250313e-16,1.3877787807814457e-17
+resnet18,with_annotation,0.0,0.0,2.7755575615628914e-17
+efficientnet_b0,all_clean,0.0,0.0,1.3877787807814457e-17
+efficientnet_b0,no_annotation,1.1102230246251565e-16,0.0,0.0
+efficientnet_b0,with_annotation,0.0,0.0,0.0
