@@ -1,0 +1,49 @@
+{
+  "n_images": 647,
+  "n_pairs_total": 208981,
+  "known_pairs_by_source": {
+    "issue_list": 194,
+    "issue_list+sha256": 1
+  },
+  "review_pairs_by_source": {
+    "phash": 106,
+    "embedding": 94
+  },
+  "known_pairs_scoring_at_least_as_similar_as_last_review_pair": 188,
+  "quantiles": [
+    0,
+    0.1,
+    0.5,
+    0.9,
+    1
+  ],
+  "known_hash_distance": [
+    0.0,
+    8.0,
+    20.0,
+    91.19999999999999,
+    120.0
+  ],
+  "known_cosine": [
+    0.852026,
+    0.9450046,
+    0.984007,
+    0.9925189999999999,
+    1.0
+  ],
+  "review_hash_distance": [
+    72.0,
+    88.0,
+    94.0,
+    128.0,
+    144.0
+  ],
+  "review_cosine": [
+    0.606534,
+    0.8023865,
+    0.9197135,
+    0.9515252,
+    0.970442
+  ],
+  "display_seed": 0
+}
