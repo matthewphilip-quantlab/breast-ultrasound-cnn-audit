@@ -13,6 +13,8 @@ from src.data.make_splits import (
     make_groups,
     make_purge,
     make_splits,
+    scenario_a_report,
+    scenario_a_twins,
 )
 from src.data.merge_reviews import merge_answers
 
@@ -46,6 +48,18 @@ def splits(cfg):
 @pytest.fixture(scope="module")
 def purge(cfg):
     return read(cfg, "purge")
+
+
+def linked_by_certain_pairs(start, pairs):
+    """Follow certain pairs from one image until no new image is found."""
+    certain = pairs.loc[pairs["pair_status"] == "pasti", ["image_id_a", "image_id_b"]].values
+    seen, size = {start}, 0
+    while len(seen) > size:
+        size = len(seen)
+        for a, b in certain:
+            if a in seen or b in seen:
+                seen |= {a, b}
+    return seen - {start}
 
 
 def training_ids(splits, purge, fold):
@@ -152,6 +166,18 @@ def test_no_pair_between_test_images_and_training_data(splits, purge, pairs, sta
                 assert not (copies[one] | copies[other]) & train[fold[test]], row.pair_id
 
 
+def test_no_chain_of_certain_pairs_between_test_images_and_training_data(splits, purge, pairs):
+    train = {k: training_ids(splits, purge, k) for k in range(5)}
+    for row in splits[splits["is_clean"]].itertuples():
+        assert not linked_by_certain_pairs(row.image_id, pairs) & train[row.fold], row.image_id
+
+
+def test_chain_reason_is_kept_apart_from_direct_and_uncertain_pairs(purge):
+    reasons = purge["reason"].str.split("+")
+    assert reasons.map(lambda r: "pair_pasti_chain" in r).any()
+    assert not reasons.map(lambda r: {"pair_pasti", "pair_pasti_chain"} <= set(r)).any()
+
+
 def test_no_close_file_numbers_between_test_images_and_training_data(splits, purge, groups, raw):
     info = raw.set_index("image_id")
     rep = groups.set_index("image_id")["representative_id"]
@@ -206,6 +232,54 @@ def test_purge_rules_on_a_small_example():
         [0, "b20", "pair_pasti"],
     ]
     assert purge.loc[purge["fold"] == 1, "image_id"].tolist() == ["b01"]
+
+
+def test_chain_and_scenario_a_on_a_small_example():
+    names = ["b01", "b11", "b21", "b31", "b41", "b51"]
+    raw = pd.DataFrame(
+        {
+            "image_id": names,
+            "label": "benign",
+            "file_number": [1, 11, 21, 31, 41, 51],
+            "is_clean": [True, True, True, False, True, True],
+        }
+    )
+    rows = [
+        ("b01", "b11", "phash", "pasti"),
+        ("b11", "b21", "phash", "pasti"),
+        ("b21", "b31", "issue_list", "pasti"),  # b31 is a copy of b21
+        ("b01", "b21", "phash", "ragu"),
+        ("b21", "b41", "phash", "beda"),
+    ]
+    pairs = pd.DataFrame(rows, columns=["image_id_a", "image_id_b", "source", "pair_status"])
+    groups = make_groups(raw, pairs, 1)
+    splits = raw[["image_id", "label", "is_clean"]].assign(fold=[0, 1, 1, 1, 1, 0])
+    purge = make_purge(raw, groups, splits, pairs, 2)
+    assert purge[purge["fold"] == 0].values.tolist() == [
+        [0, "b11", "pair_pasti"],
+        [0, "b21", "pair_pasti_chain+pair_ragu"],
+        [0, "b31", "pair_pasti_chain+pair_ragu"],
+    ]
+    # b11 and b21 are clean images of test fold 1, so scenario A leaves them out.
+    assert scenario_a_twins(splits, pairs) == {0: {"b11", "b21", "b31"}, 1: {"b01", "b31"}}
+    report = scenario_a_report(splits, pairs)
+    assert report["test_images_with_twin"].tolist() == [1, 2]
+
+
+def test_scenario_a_adds_all_twins_but_no_test_image(cfg, splits, purge, pairs):
+    clean = set(splits.loc[splits["is_clean"], "image_id"])
+    label = splits.set_index("image_id")["label"]
+    report = scenario_a_report(splits, pairs)
+    for k, added in scenario_a_twins(splits, pairs).items():
+        test = clean & set(splits.loc[splits["fold"] == k, "image_id"])
+        expected = set().union(*(linked_by_certain_pairs(t, pairs) for t in test)) - test
+        train = training_ids(splits, purge, k)
+        assert added == expected and not added & (test | train)
+        # Scenario B has enough images of each class to give up the same number.
+        for name in ("benign", "malignant"):
+            assert sum(label[i] == name for i in added) < sum(label[i] == name for i in train)
+    saved = pd.read_csv(ROOT / cfg["paths"]["results"] / "scenario_a_report.csv")
+    pd.testing.assert_frame_equal(saved, report, check_dtype=False)
 
 
 def test_rebuild_is_identical(cfg, raw, pairs):

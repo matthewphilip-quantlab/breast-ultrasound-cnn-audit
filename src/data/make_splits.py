@@ -19,7 +19,8 @@ from src.data.merge_reviews import CERTAIN, UNCERTAIN
 
 STRATA = ["label", "is_clean", "has_annotation"]
 ADJACENT = "adjacent_number"
-REASONS = (f"pair_{CERTAIN}", f"pair_{UNCERTAIN}", ADJACENT)
+DIRECT, CHAIN = f"pair_{CERTAIN}", f"pair_{CERTAIN}_chain"
+REASONS = (DIRECT, CHAIN, f"pair_{UNCERTAIN}", ADJACENT)
 
 
 def representatives(raw, pairs):
@@ -110,11 +111,21 @@ def make_splits(raw, groups, params):
     raise SystemExit(f"No seed from {first} to {last} meets the balance limits. Stopping.")
 
 
+def certain_twins(image_ids, pairs):
+    """Return {image_id: set of images linked by certain pairs, also in a chain}."""
+    certain = pairs[pairs["pair_status"] == CERTAIN]
+    graph = nx.Graph()
+    graph.add_nodes_from(image_ids)
+    graph.add_edges_from(zip(certain["image_id_a"], certain["image_id_b"]))
+    return {i: part - {i} for part in nx.connected_components(graph) for i in part}
+
+
 def make_purge(raw, groups, splits, pairs, max_gap):
     """List images outside each test fold that are too close to its test images.
 
     Pairs are compared between copy sets, so a pair of one copy counts for all
-    copies. Test images are the clean images of the fold.
+    copies. Test images are the clean images of the fold. The chain reason is
+    given only to images without a direct certain pair with any test image.
     """
     info = raw.set_index("image_id")
     rep = groups.set_index("image_id")["representative_id"]
@@ -143,6 +154,13 @@ def make_purge(raw, groups, splits, pairs, max_gap):
             for image_id in members[other]:
                 if fold[image_id] != fold[test]:
                     found.setdefault((int(fold[test]), image_id), set()).add(reason)
+    twins = certain_twins(info.index, pairs)
+    for test in info.index[info["is_clean"]]:
+        for image_id in twins[test]:
+            if fold[image_id] != fold[test]:
+                reasons = found.setdefault((int(fold[test]), image_id), set())
+                if DIRECT not in reasons:
+                    reasons.add(CHAIN)
     rows = [
         (k, image_id, "+".join(r for r in REASONS if r in reasons))
         for (k, image_id), reasons in sorted(found.items())
@@ -212,26 +230,45 @@ def twin_summary(raw, groups, splits, pairs):
     }
 
 
-def leakage_checks(splits, purge, pairs):
-    """Count cases that the pair rules leave open, for the report only."""
+def scenario_a_twins(splits, pairs):
+    """Return {fold: images that scenario A adds to the training data}.
+
+    These are the certain twins of the test images, also in a chain, without
+    the clean images of the test fold itself.
+    """
+    twins = certain_twins(splits["image_id"], pairs)
+    result = {}
+    for k in sorted(splits["fold"].unique()):
+        test = set(splits.loc[splits["is_clean"] & (splits["fold"] == k), "image_id"])
+        result[int(k)] = set().union(*(twins[t] for t in test)) - test
+    return result
+
+
+def scenario_a_report(splits, pairs):
+    """Count the added twins per fold and the test images that have one."""
+    twins = certain_twins(splits["image_id"], pairs)
     fold = splits.set_index("image_id")["fold"]
-    clean = set(splits.loc[splits["is_clean"], "image_id"])
-    certain = pairs[pairs["pair_status"] == CERTAIN]
-    graph = nx.Graph(list(zip(certain["image_id_a"], certain["image_id_b"])))
-    purged = set(zip(purge["fold"], purge["image_id"]))
-    with_test_twin, only_test_twins, chained = 0, 0, set()
-    for test in sorted(clean & set(graph)):
-        is_test = [twin in clean and fold[twin] == fold[test] for twin in graph[test]]
-        with_test_twin += any(is_test)
-        only_test_twins += all(is_test)
-        for other in nx.node_connected_component(graph, test):
-            if fold[other] != fold[test] and (fold[test], other) not in purged:
-                chained.add((fold[test], other))
-    return {
-        "test_images_with_a_twin_in_the_same_test_set": with_test_twin,
-        "test_images_whose_twins_are_all_in_the_same_test_set": only_test_twins,
-        "training_rows_linked_to_a_test_image_only_by_a_chain_of_certain_pairs": len(chained),
-    }
+    label = splits.set_index("image_id")["label"]
+    rows = []
+    for k, added in scenario_a_twins(splits, pairs).items():
+        test = splits.loc[splits["is_clean"] & (splits["fold"] == k), "image_id"]
+        n_test_twins = [len(twins[t] & added) for t in test]
+        rows.append(
+            {
+                "fold": k,
+                "twins_added": len(added),
+                "twins_benign": sum(label[i] == "benign" for i in added),
+                "twins_malignant": sum(label[i] == "malignant" for i in added),
+                "twins_from_test_fold": sum(fold[i] == k for i in added),
+                "twins_from_other_folds": sum(fold[i] != k for i in added),
+                "test_images": len(test),
+                "test_images_with_twin": sum(n > 0 for n in n_test_twins),
+                "test_images_with_twin_left_out": sum(
+                    bool(twins[t]) and n == 0 for t, n in zip(test, n_test_twins)
+                ),
+            }
+        )
+    return pd.DataFrame(rows)
 
 
 def main():
@@ -247,10 +284,13 @@ def main():
     purge = make_purge(raw, groups, splits, pairs, cfg["purge"]["max_file_gap"])
     report = fold_report(splits, purge)
     summary = {"split_seed": seed, **twin_summary(raw, groups, splits, pairs)}
-    summary["leakage_checks"] = leakage_checks(splits, purge, pairs)
+    scenario_a = scenario_a_report(splits, pairs)
+    twins = certain_twins(splits["image_id"], pairs)
+    summary["largest_chain_of_certain_pairs"] = max(len(t) for t in twins.values()) + 1
     summary["purge_rows_by_reason"] = purge["reason"].value_counts().to_dict()
     print(fold_balance(splits).round(4).to_string())
     print(report.to_string(index=False))
+    print(scenario_a.to_string(index=False))
     print(json.dumps(summary, indent=2))
     if report["train_clean_after"].min() < cfg["purge"]["min_clean_train"]:
         raise SystemExit("Too few clean training images are left. Nothing was written.")
@@ -259,6 +299,7 @@ def main():
         table.to_csv(ROOT / paths[key], index=False, lineterminator="\n")
     out = ROOT / paths["results"]
     report.to_csv(out / "fold_report.csv", index=False, lineterminator="\n")
+    scenario_a.to_csv(out / "scenario_a_report.csv", index=False, lineterminator="\n")
     (out / "split_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
 

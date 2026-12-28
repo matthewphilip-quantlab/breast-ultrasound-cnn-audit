@@ -17,12 +17,12 @@ Skor tinggi bukan tujuan. Hasil yang jelek tetap dilaporkan. Ini proyek portofol
 
 | | BUSI (Mesir) | BUS-BRA (Brasil) | BrEaST (Polandia) |
 |---|---|---|---|
-| Peran | Latih dan validasi | Tes luar 1, penentu H2, dikunci | Tes luar 2, dikunci |
+| Peran | Latih dan validasi | Tes luar 2, sekunder untuk H2, dikunci | Tes luar 1, penentu H2, dikunci |
 | Asal | 600 pasien, 780 gambar | 1.064 pasien, 1.875 gambar | 256 pasien, 256 gambar |
 | Dipakai | 457 gambar: 296 jinak, 161 ganas | 1.064 pasien: 722 jinak, 342 ganas | 252 gambar: 154 jinak, 98 ganas |
 | ID pasien | Tidak ada | Ada (diverifikasi di Phase 1) | Ada, satu gambar per pasien |
 | Asal label | Tidak dijelaskan di makalahnya | Biopsi | 197 biopsi, 55 pemantauan lanjutan |
-| Teks atau garis ukur | 125 dari 457 gambar | Belum diperiksa | Sudah disaring, tidak ada |
+| Teks atau garis ukur | 125 dari 457 gambar | Ada di 49 dari 50 gambar sampel acak, diperiksa Philip | Sudah disaring, tidak ada |
 
 ### Pembersihan BUSI
 
@@ -39,10 +39,12 @@ Istilah yang dipakai di seluruh dokumen:
 - **Data bersih:** 457 gambar setelah dibersihkan.
 - **Salinan:** gambar yang sama menurut daftar masalah atau checksum. Wakil tiap kumpulan salinan adalah gambar bersihnya. Jika tidak ada, wakilnya gambar dengan nomor file terkecil.
 - **Kembaran pasti:** pasangan salinan, atau pasangan yang dinilai Philip sebagai salinan atau benjolan yang tampak sama.
+- **Kembaran berantai:** gambar yang terhubung lewat rantai kembaran pasti, misalnya A–B dan B–C, walaupun A–C tidak tercatat sebagai pasangan.
 - **Pasangan ragu:** pasangan kandidat yang dijawab "tidak yakin" oleh Philip, atau belum ia periksa.
 - **Kelompok:** gambar yang wakilnya sekelas dan berada di blok 10 nomor file yang sama (1–10, 11–20, dan seterusnya). Salinan selalu ikut kelompok wakilnya. Kembaran pasti lain dan pasangan ragu tidak menggabungkan kelompok. Kelompok bukan jaminan "satu benjolan" atau "satu pasien".
 - **Daftar pengecualian** (`purge.csv`): gambar di luar fold uji yang tidak boleh dipakai melatih model untuk fold itu. Isinya setiap gambar yang:
-  - berpasangan pasti atau ragu dengan gambar uji bersih, termasuk semua salinan dari kedua gambar itu, atau
+  - berpasangan pasti atau ragu dengan gambar uji bersih, termasuk semua salinan dari kedua gambar itu,
+  - menjadi kembaran berantai dari gambar uji bersih, atau
   - wakilnya sekelas dan nomor filenya berselisih 1 atau 2 dari wakil gambar uji.
 
 Kelas normal tidak dipakai karena BrEaST hanya punya 4 gambar normal.
@@ -58,7 +60,7 @@ Tiga skenario dinilai pada **457 gambar bersih yang sama dengan fold yang sama**
 | Skenario | Data latih untuk fold uji k |
 |---|---|
 | B | Semua gambar mentah di luar fold k dan di luar daftar pengecualian untuk fold k |
-| A | B ditambah kembaran pasti dari gambar uji, dikurangi gambar acak sekelas yang bukan kembaran sebanyak tambahannya, supaya jumlahnya sama dengan B |
+| A | B ditambah kembaran pasti dari gambar uji, termasuk yang berantai dan semua salinannya. Gambar bersih yang juga ada di fold k **tidak** ditambahkan. Lalu dikurangi gambar acak sekelas yang bukan kembaran sebanyak tambahannya, supaya jumlahnya sama dengan B |
 | C | Hanya gambar bersih dari B |
 
 - **Utama:** AUROC(A) − AUROC(B), yaitu efek split.
@@ -74,10 +76,11 @@ Tiga skenario dinilai pada **457 gambar bersih yang sama dengan fold yang sama**
 
 ### H2. Skor turun di data luar
 
-- **Utama:** AUROC(BUSI) − AUROC(BUS-BRA).
-- **Sekunder:** AUROC(BUSI) − AUROC(BrEaST), dilaporkan sebagai estimasi dan CI.
+- **Utama, penentu H2:** AUROC(BUSI, 332 gambar uji tanpa teks) − AUROC(BrEaST). Keduanya memakai model per fold, lalu dirata-ratakan.
+- **Sekunder:** AUROC(BUSI, 457 gambar) − AUROC(BUS-BRA), dilaporkan sebagai estimasi dan CI. Selisih ini disebut **gabungan pergeseran, termasuk teks dan garis ukur**.
+- **Alasan:** 49 dari 50 sampel BUS-BRA memuat teks atau garis ukur, sedangkan BrEaST tidak. Diputuskan sebelum ada training.
 - **Aturan setara:** model yang dinilai sama jenisnya di kedua sisi. Rata-ratakan logit 3 seed per fold, hitung AUROC tiap fold, lalu rata-ratakan kelima fold. Ensemble 15 model tidak dipakai untuk H2, karena ensemble menaikkan skor data luar saja.
-- **Satu gambar per pasien di BUS-BRA:** ambil satu gambar acak per pasien, ulangi 200 kali, lalu rata-ratakan AUROC-nya. Merata-ratakan beberapa gambar per pasien hanya dilaporkan sebagai hasil sekunder, karena BUSI dinilai per gambar.
+- **Satu gambar per pasien di BUS-BRA:** ambil satu gambar acak per pasien, ulangi 200 kali, lalu rata-ratakan AUROC-nya. Merata-ratakan beberapa gambar per pasien hanya dilaporkan sebagai hasil tambahan, karena BUSI dinilai per gambar.
 
 | Hasil | Kesimpulan |
 |---|---|
@@ -85,14 +88,14 @@ Tiga skenario dinilai pada **457 gambar bersih yang sama dengan fold yang sama**
 | CI memuat 0 | Tidak terbukti. Ini bukan bukti bahwa skornya sama |
 | Batas atas CI < 0 | Berlawanan dengan H2 |
 
-H2 mengukur **gabungan** perbedaan negara, alat, jenis pasien, cara pelabelan, dan teks pada gambar. Penyebabnya tidak dipisahkan. Selisih BUSI juga dilaporkan pada 332 gambar tanpa teks.
+Perbandingan utama mengukur **gabungan** perbedaan negara, alat, jenis pasien, dan cara pelabelan pada gambar uji tanpa teks. Perbandingan sekunder juga memuat perbedaan teks dan garis ukur. Penyebabnya tidak dipisahkan.
 
 Power dari simulasi (skor buatan berdistribusi normal, dua sisi 5%, AUROC BUSI 0,90 dan 0,85):
 
 | Data luar | Selisih untuk power 80% | Power jika selisih asli 0,07 |
 |---|---|---|
-| BrEaST, 252 | 0,085–0,10 | 52–66% |
-| BUS-BRA, 1.064 pasien | 0,055–0,07 | 83–93% |
+| BrEaST, 252 (utama, BUSI 332 gambar tanpa teks) | 0,09–0,105 | 48–64% |
+| BUS-BRA, 1.064 pasien (sekunder, BUSI 457 gambar) | 0,055–0,07 | 83–93% |
 
 Simulasi ini belum memasukkan variasi antar-training dan pasien berulang di BUSI, jadi power sebenarnya lebih rendah.
 
@@ -141,7 +144,7 @@ Model dilatih ulang untuk tiap versi gambar:
 ### Tes sensitivitas untuk BUSI tanpa ID pasien
 
 1. Cari gambar mirip dengan perceptual hash, embedding, dan korelasi piksel. Label hanya dipakai untuk memilih 50 dari 350 pasangan kandidat, yaitu yang sekelas dan bernomor file berdekatan. Philip memeriksa 137 pasangan. Sisanya, 213 pasangan, diperlakukan sebagai ragu.
-2. Ulangi skenario C tanpa mengeluarkan pasangan ragu. Gambar yang dikeluarkan karena kembaran pasti atau nomor file berdekatan tetap dikeluarkan.
+2. Ulangi skenario C tanpa mengeluarkan pasangan ragu. Gambar yang dikeluarkan karena kembaran pasti, kembaran berantai, atau nomor file berdekatan tetap dikeluarkan.
 3. Laporkan batas risiko. Dengan asumsi 1,3 gambar per pasien (780/600), sekitar 34% gambar uji punya saudara di data latih. Dalam kasus terburuk, AUROC asli 0,85 bisa terlihat sekitar 0,93.
 
 Skor BUSI selalu disebut **performa pengembangan**, bukan performa pada pasien baru.
@@ -170,6 +173,8 @@ CI memakai bootstrap 2.000 kali. Unitnya kelompok di BUSI dan pasien di data lua
 - Data latihnya kecil.
 - Asal label BUSI tidak dijelaskan.
 - Penyebab penurunan di data luar tidak bisa dipisahkan.
+- Penentu H2 memakai BrEaST yang kecil. Jika selisih aslinya 0,07, power-nya hanya 48–64%, jadi hasil "tidak terbukti" cukup mungkin walaupun skornya memang turun.
+- Hampir semua sampel BUS-BRA (49 dari 50) memuat teks atau garis ukur, jadi selisih ke BUS-BRA tidak bisa dibaca sebagai efek perbedaan pasien atau alat saja.
 - Tidak ada data Australia.
 
 ## 8. Di luar cakupan

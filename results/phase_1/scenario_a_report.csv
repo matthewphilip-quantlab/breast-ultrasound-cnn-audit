@@ -1,0 +1,6 @@
+fold,twins_added,twins_benign,twins_malignant,twins_from_test_fold,twins_from_other_folds,test_images,test_images_with_twin,test_images_with_twin_left_out
+0,41,27,14,27,14,86,33,0
+1,47,18,29,22,25,96,24,0
+2,47,19,28,22,25,97,26,0
+3,49,29,20,35,14,85,31,2
+4,38,18,20,19,19,93,21,4
