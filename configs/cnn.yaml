@@ -1,0 +1,53 @@
+# Phase 3 CNNs. Fixed before any test-fold score was computed.
+# Input size, normalisation and evaluation settings come from configs/baselines.yaml.
+results: results/phase_3
+models: models/phase_3      # weights and job records, local only
+
+architectures:              # main model first
+  resnet18:
+    weights: IMAGENET1K_V1
+    last_block: [layer4, fc]
+  efficientnet_b0:
+    weights: IMAGENET1K_V1
+    last_block: [features.7, features.8, classifier]   # last MBConv stage, final conv, output
+
+training:
+  device: mps
+  optimizer: adamw
+  weight_decay: 0.01
+  batch_size: 32
+  epochs: 30                # no early stopping, the last epoch is always used
+  schedule: cosine          # per step, from the learning rate to 0, no warm-up
+  drop_last: true           # the incomplete batch of each epoch is skipped
+
+augmentation:               # training images only, uniform within the limits
+  flip_probability: 0.5     # horizontal only
+  max_rotation_deg: 10
+  scale: [0.9, 1.1]
+  max_brightness: 0.15
+  max_contrast: 0.15
+
+selection:                  # best mean inner AUROC; ties: smallest rate, then last_block
+  learning_rates: [1.0e-4, 3.0e-4]
+  scopes: [last_block, all]
+  inner_folds: 3
+  inner_seed: 0
+  training_seed: 0
+
+final:
+  seeds: [0, 1, 2]
+
+label_shuffle:
+  architecture: resnet18
+  seed: 0
+  accepted_mean_auroc: [0.40, 0.60]
+
+checks:
+  fold: 0                   # only training images of this fold are used
+  memorise: {n_images: 16, batch_size: 16, epochs: 200, learning_rate: 3.0e-4, max_loss: 0.01}
+  repeat: {learning_rate: 3.0e-4, scope: all, seed: 0}
+  max_hours: 10
+
+threshold:
+  architecture: resnet18
+  min_sensitivity: 0.90

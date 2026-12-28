@@ -25,3 +25,6 @@ __pycache__/
 
 # System
 .DS_Store
+
+# Local CNN weights and job records
+models/
