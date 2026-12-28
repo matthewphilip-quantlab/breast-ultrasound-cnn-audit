@@ -1,0 +1,24 @@
+{
+  "n_pairs": 200,
+  "first_pass_counts": {
+    "different": 144,
+    "lesion": 34,
+    "unsure": 22
+  },
+  "n_repeat": 40,
+  "n_consistent_choice": 37,
+  "n_consistent_decision": 37,
+  "repeat_changes": {
+    "unsure -> different": 3
+  },
+  "final_counts": {
+    "different": 144,
+    "lesion": 34,
+    "unsure": 22
+  },
+  "seeds": {
+    "first_pass_seed": 101,
+    "repeat_seed": 202,
+    "audit_seed": 303
+  }
+}

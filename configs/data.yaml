@@ -13,6 +13,10 @@ paths:
   manifest: data/manifests/manifest_busi.csv
   pair_candidates: data/manifests/pair_candidates.csv
   pair_review: data/manifests/pair_review.csv
+  pair_review_ai: data/manifests/pair_review_ai.csv
+  pair_audit: data/manifests/pair_audit.csv
+  ai_ratings: results/phase_1/ai_review
+  ai_images: results/phase_1/pair_sheets/ai_review
   external_manifest: data/manifests/external_{name}.json
   results: results/phase_1
   pair_sheets: results/phase_1/pair_sheets
@@ -44,6 +48,14 @@ pairs:
   sheet_cell: [560, 420]    # width, height of one image cell in pixels
   display_seed: 0           # random left/right order on the sheets
   review_port: 8765         # local review tool, 127.0.0.1 only
+
+ai_review:
+  first_pass_seed: 101      # order and codes of the 200 pairs
+  repeat_seed: 202          # choice, order and codes of the repeated pairs
+  n_repeat: 40
+  audit_seed: 303           # choice of audited "different" pairs and page order
+  n_audit_different: 30
+  cell: [560, 460]
 
 external:
   breast:

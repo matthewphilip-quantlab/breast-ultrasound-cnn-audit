@@ -97,3 +97,20 @@ def test_only_standard_library_is_used():
         [sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True, check=True
     )
     assert result.stdout.strip() == "[]"
+
+
+def test_only_listed_pairs_are_shown_in_list_order(cfg, tmp_path):
+    original = (ROOT / cfg["paths"]["pair_review"]).read_text(encoding="utf-8-sig")
+    ids = [line.split(",")[0] for line in original.splitlines()[1:]]
+    copy = tmp_path / "pair_review.csv"
+    copy.write_text("pair_id,decision,note\n" + "".join(f"{i},,\n" for i in ids))
+    chosen = [ids[7], ids[2], ids[5]]
+    server = make_server(copy, 0, chosen)
+    server.server_close()
+    assert [r["pair_id"] for r in server.store.shown_rows()] == chosen
+    assert set(server.store.images) == set(chosen)
+    server.store.answer(ids[2], "lesion")
+    saved = {r["pair_id"]: r["decision"] for r in rows(copy)}
+    assert len(saved) == len(ids) and [i for i in ids if saved[i]] == [ids[2]]
+    with pytest.raises(ValueError):
+        make_server(copy, 0, [ids[0], ids[0]])

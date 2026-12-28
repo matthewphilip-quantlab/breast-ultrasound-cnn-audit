@@ -93,6 +93,30 @@ malignant clean_no_annotation       127     127           0
 - Pencarian dijalankan dua kali dan menghasilkan 43 file yang identik.
 - Uji kepekaan: 188 dari 195 pasangan yang sudah diketahui berada di dalam batas kemiripan 200 pasangan itu. Tujuh sisanya lebih rendah, jadi cara ini bisa melewatkan sebagian kecil kembaran.
 
+### A5b. Penilaian 200 pasangan oleh Claude
+
+Philip memutuskan memakai jalan tengah: Claude menilai dulu, lalu Philip memeriksa sebagian. Jawaban Claude ada di `data/manifests/pair_review_ai.csv` dan belum digabungkan ke mana pun.
+
+| Jawaban akhir Claude | Pasangan |
+|---|---|
+| same / copy | 0 |
+| same / lesion | 34 |
+| same / unsure | 22 |
+| different | 144 |
+
+- Penilaian ulang 40 pasangan acak: 37 konsisten. Tiga yang berubah semuanya dari `unsure` menjadi `different`, dan tetap dicatat `unsure`.
+- Daftar untuk Philip: 86 pasangan, yaitu 56 `same` dan 30 `different` acak (`data/manifests/pair_audit.csv`, hanya berisi `pair_id`).
+- Jawaban mentah tiap putaran ada di `results/phase_1/ai_review/`.
+
+**Keterbatasan penilaian ini**
+
+1. Penilai pertama adalah model AI, bukan ahli radiologi.
+2. Penilaian ulang dilakukan di sesi yang sama, jadi Claude masih bisa mengingat gambar dan jawaban pertamanya. Angka 37 dari 40 kemungkinan terlalu bagus.
+3. Penilaian tidak sepenuhnya buta. Sebelum penilaian, Claude sudah melihat dua lembar pasangan (10 pasangan) dan beberapa pasangan saat menguji alat bantu.
+4. Banyak gambar muncul di beberapa pasangan, jadi jawabannya tidak saling bebas.
+5. 114 pasangan `different` tidak diperiksa Philip. Kesalahan di sana bisa membuat kembaran menyeberang fold.
+6. Philip memeriksa tanpa melihat jawaban Claude, tetapi tahu bahwa sebagian besar pasangan di daftar itu dijawab `same`.
+
 ### A6. Data luar
 
 | | BrEaST | BUS-BRA |
@@ -114,8 +138,8 @@ malignant clean_no_annotation       127     127           0
 ### pytest
 
 ```
-....................                                                     [100%]
-20 passed in 1.89s
+..............................                                           [100%]
+30 passed in 4.23s
 ```
 
 ## Yang tidak sesuai harapan
@@ -132,7 +156,7 @@ Tidak ada. Semua keputusan sudah dicatat di `DECISIONS.md`.
 
 Tugas sebelum Bagian B:
 
-1. Selesaikan `data/manifests/pair_review.csv`.
+1. Periksa 86 pasangan dengan alat bantu (`python3 -m src.data.review_pairs`). Jangan membuka `pair_review_ai.csv` atau `results/phase_1/ai_review/` sebelum selesai.
 2. Periksa `results/phase_1/busbra_overlay_check.png` untuk teks atau garis ukur.
 3. Pindahkan isi `data/external/` ke luar jangkauan Claude Code.
 
@@ -146,5 +170,7 @@ Tugas sebelum Bagian B:
 | `5b03e8e` | Catatan BrEaST dan status BUS-BRA |
 | `29d6d16` | Definisi kembaran diperluas dan kolom `pair_type` |
 | `910d81b` | Persetujuan aturan `is_duplicate` |
+| `f1d079f` | Catatan BUS-BRA dan lembar 50 gambar |
+| `970a884` | Alat bantu pemeriksaan pasangan |
 
-Catatan BUS-BRA dan pembaruan laporan ini masuk di commit sesudahnya.
+Penilaian Claude dan pembaruan laporan ini masuk di commit sesudahnya.

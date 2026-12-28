@@ -2,13 +2,15 @@
 
 Uses only the standard library and listens on 127.0.0.1. The browser receives
 pair IDs, answers and pixels. Image IDs, file names, labels and similarity
-scores stay on the server.
+scores stay on the server. By default only the pairs in pair_audit.csv are
+shown, in the order of that file. The page does not say why a pair was chosen.
 
 Run from the repository root: python3 -m src.data.review_pairs
 """
 
 import argparse
 import csv
+import errno
 import hashlib
 import json
 import os
@@ -176,20 +178,24 @@ def config_value(key):
 class ReviewStore:
     """Reads and updates the review form. The file on disk is the only state."""
 
-    def __init__(self, review_path, candidates_path, manifest_path):
+    def __init__(self, review_path, candidates_path, manifest_path, pair_ids=None):
         self.path = Path(review_path)
         self.lock = threading.Lock()
         with open(manifest_path, encoding="utf-8", newline="") as f:
             files = {r["image_id"]: ROOT / r["path"] for r in csv.DictReader(f)}
         with open(candidates_path, encoding="utf-8", newline="") as f:
             pairs = {r["pair_id"]: (r["image_id_a"], r["image_id_b"]) for r in csv.DictReader(f)}
+        form_ids = [row["pair_id"] for row in self.read()]
+        self.pair_ids = form_ids if pair_ids is None else list(pair_ids)
+        if len(set(self.pair_ids)) != len(self.pair_ids) or set(self.pair_ids) - set(form_ids):
+            raise ValueError("The pair list has repeated IDs or IDs missing from the review form")
         self.images = {}
-        for row in self.read():
-            sides = [files[i] for i in pairs[row["pair_id"]]]
+        for pair_id in self.pair_ids:
+            sides = [files[i] for i in pairs[pair_id]]
             # IDs sort by class name, so a fixed pseudo-random order hides that hint.
-            if hashlib.sha256(row["pair_id"].encode()).digest()[0] % 2:
+            if hashlib.sha256(pair_id.encode()).digest()[0] % 2:
                 sides.reverse()
-            self.images[row["pair_id"]] = dict(zip(("left", "right"), sides))
+            self.images[pair_id] = dict(zip(("left", "right"), sides))
 
     def read(self):
         """Return all rows, and fail if the form does not have the agreed columns."""
@@ -199,6 +205,11 @@ class ReviewStore:
         if reader.fieldnames != COLUMNS:
             raise ValueError(f"The review form must have the columns {', '.join(COLUMNS)}")
         return rows
+
+    def shown_rows(self):
+        """Return the rows to review, in the order of the pair list."""
+        rows = {row["pair_id"]: row for row in self.read()}
+        return [rows[pair_id] for pair_id in self.pair_ids]
 
     def answer(self, pair_id, choice):
         """Save one answer by replacing the file in a single step."""
@@ -258,8 +269,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, "text/html; charset=utf-8", PAGE.encode())
         elif self.path == "/api/pairs":
             try:
-                self.reply_json(200, store.read())
-            except (OSError, ValueError):
+                self.reply_json(200, store.shown_rows())
+            except (OSError, ValueError, KeyError):
                 self.reply_json(500, {"error": "The review form could not be read"})
         elif image and image[1] in store.images:
             self.reply(200, "image/png", store.images[image[1]][image[2]].read_bytes())
@@ -287,11 +298,20 @@ class Handler(BaseHTTPRequestHandler):
             self.reply_json(500, {"error": "The review form could not be saved"})
 
 
-def make_server(review_path, port):
+def read_pair_list(path):
+    """Read the pair IDs to show, in order."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        return [row["pair_id"] for row in csv.DictReader(f)]
+
+
+def make_server(review_path, port, pair_ids=None):
     """Create the server on 127.0.0.1."""
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     server.store = ReviewStore(
-        review_path, ROOT / config_value("pair_candidates"), ROOT / config_value("manifest")
+        review_path,
+        ROOT / config_value("pair_candidates"),
+        ROOT / config_value("manifest"),
+        pair_ids,
     )
     return server
 
@@ -301,10 +321,18 @@ def main():
     parser = argparse.ArgumentParser(description="Review twin pairs in the browser.")
     parser.add_argument("--review", type=Path, default=ROOT / config_value("pair_review"))
     parser.add_argument("--port", type=int, default=int(config_value("review_port")))
+    parser.add_argument("--all", action="store_true", help="show every pair in the form")
     parser.add_argument("--no-browser", action="store_true")
     args = parser.parse_args()
-    server = make_server(args.review, args.port)
+    pair_ids = None if args.all else read_pair_list(ROOT / config_value("pair_audit"))
+    try:
+        server = make_server(args.review, args.port, pair_ids)
+    except OSError as error:
+        if error.errno != errno.EADDRINUSE:
+            raise
+        raise SystemExit("The tool is already running. Stop it with Ctrl+C, then try again.")
     url = f"http://127.0.0.1:{server.server_port}/"
+    print(f"Pairs to review: {len(server.store.pair_ids)}")
     print(f"Saving to: {args.review}\nOpen: {url}\nStop with Ctrl+C", flush=True)
     if not args.no_browser:
         webbrowser.open(url)
