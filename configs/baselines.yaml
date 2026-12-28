@@ -1,0 +1,38 @@
+# Phase 2 baselines. Fixed before any score was computed.
+results: results/phase_2
+
+preprocess:
+  input_size: 224           # aspect ratio kept, rest padded with black
+  weights: IMAGENET1K_V1    # also gives the channel mean and std of the model input
+
+resnet:
+  batch_size: 64
+
+texture:                    # computed on the original image, without resizing or padding
+  histogram_bins: 32
+  glcm_levels: 32
+  glcm_distances: [1, 2, 4]
+  glcm_angles_deg: [0, 45, 90, 135]   # properties are averaged over the angles
+  glcm_properties: [contrast, dissimilarity, homogeneity, energy, correlation]
+  lbp: [[8, 1], [16, 2]]    # [points, radius], uniform patterns
+
+classifier:
+  c_grid: [0.001, 0.01, 0.1, 1]       # best mean inner AUROC, ties go to the smallest C
+  inner_folds: 3
+  inner_seed: 0
+  max_iter: 10000
+  tol: 1.0e-6
+
+evaluation:
+  n_bootstrap: 2000
+  bootstrap_seed: 0
+  confidence: 0.95
+  calibration_bins: 10
+
+label_shuffle:
+  baseline: resnet18_frozen
+  n_shuffles: 100
+  seed: 0
+  accepted_mean_auroc: [0.45, 0.55]
+
+size_shortcut_auroc: 0.65   # PHASES.md: discuss if image size alone scores above this

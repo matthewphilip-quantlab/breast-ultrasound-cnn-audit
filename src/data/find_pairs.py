@@ -17,22 +17,9 @@ from torchvision.models import ResNet18_Weights, resnet18
 
 from src.data.common import ROOT, load_config
 from src.data.issue_list import read_issue_list
+from src.preprocess import load_gray, pad_to_square
 
 WAVE2_SOURCES = ("pixel_correlation", "adjacent_file")  # added by find_pairs_wave2.py
-
-
-def load_gray(path):
-    """Load an image as grayscale, with transparency composited on black."""
-    with Image.open(path) as im:
-        if "A" in im.getbands() or "transparency" in im.info:
-            im = im.convert("RGBA")
-            im = Image.alpha_composite(Image.new("RGBA", im.size, (0, 0, 0, 255)), im)
-        return im.convert("L")
-
-
-def pad_to_square(im, size):
-    """Resize with the aspect ratio kept and pad with black to size x size."""
-    return ImageOps.pad(im, (size, size), method=Image.Resampling.BILINEAR, color=0)
 
 
 def phash_bits(images, hash_size):
