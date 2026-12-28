@@ -23,7 +23,7 @@ AUROC dan AUPRC adalah rata-rata 5 fold. Brier dihitung dari gabungan prediksi o
 | a. Prevalence | 0,500 | 0,500–0,500 | 0,352 | 0,230 | 0,500 |
 | b. Ukuran gambar saja | 0,505 (0,417–0,586) | 0,458–0,581 | 0,410 | 0,229 | 0,509 (0,420–0,593) |
 | c. Tekstur | 0,830 (0,766–0,880) | 0,777–0,887 | 0,758 | 0,159 | 0,853 (0,798–0,893) |
-| d. ResNet-18 beku | **0,886 (0,845–0,922)** | 0,848–0,925 | 0,818 | 0,145 | **0,918 (0,884–0,950)** |
+| d. ResNet-18 beku | **0,886 (0,844–0,922)** | 0,848–0,925 | 0,818 | 0,145 | **0,918 (0,883–0,950)** |
 | Konteks: ada tidaknya teks | 0,548 (0,486–0,611) | 0,502–0,569 | 0,376 | 0,230 | 0,500 |
 
 Pembanding AUPRC adalah prevalence: 0,352 pada 457 gambar dan 0,382 pada 332 gambar (rata-rata per fold).
@@ -41,7 +41,7 @@ Pembanding AUPRC adalah prevalence: 0,352 pada 457 gambar dan 0,382 pada 332 gam
 | Ukuran gambar saja | 0,433 | 0,238 |
 | Tekstur | 0,806 | 0,155 |
 | ResNet-18 beku | 0,869 | 0,139 |
-| Ada tidaknya teks | 0,382 | 0,242 |
+| Ada tidaknya teks | 0,382 | 0,241 |
 
 ### AUROC per fold, 457 gambar
 
@@ -59,8 +59,8 @@ Slope ideal 1, intercept ideal 0.
 | Baseline | Slope (CI 95%) | Intercept (CI 95%) |
 |---|---|---|
 | Prevalence | Tidak terdefinisi, prediksinya tetap | 0,168 (0,030–0,309) |
-| Ukuran gambar saja | 0,482 (-0,852–1,387) | 0,160 (0,012–0,302) |
-| Tekstur | 0,780 (0,602–1,001) | 0,237 (-0,013–0,478) |
+| Ukuran gambar saja | 0,482 (-0,851–1,387) | 0,160 (0,012–0,302) |
+| Tekstur | 0,779 (0,602–1,001) | 0,237 (-0,013–0,478) |
 | ResNet-18 beku | 1,567 (1,189–2,111) | 0,105 (-0,072–0,273) |
 | Ada tidaknya teks | -0,501 (-2,589–1,567) | 0,169 (0,030–0,308) |
 
