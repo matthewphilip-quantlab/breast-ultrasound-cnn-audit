@@ -1,0 +1,28 @@
+# Phase 4, test of H1. Fixed before any Phase 4 training.
+# Training, augmentation and preprocessing are those of configs/cnn.yaml.
+# The evaluation settings are those of configs/baselines.yaml.
+results: results/phase_4
+models: models/phase_4      # weights and job records, local only
+
+architecture: resnet18      # rate and scope per fold: results/phase_3/chosen_config.csv
+trained_scenarios: [A, B, C2]   # scenario C reuses the Phase 3 models
+seeds: [0, 1, 2]
+
+scenario_a:
+  removal_seed: 0           # images removed from A: seed [removal_seed, fold, training seed]
+  report: results/phase_1/scenario_a_report.csv
+
+illustration:               # random split of the 647 raw images, not used for conclusions
+  n_folds: 5
+  split_seed: 0
+  learning_rate: 3.0e-4
+  scope: all
+
+check:
+  scenario: B
+  fold: 0
+  seed: 0
+  max_hours: 6
+
+decision:
+  min_test_images_with_twin: 20
