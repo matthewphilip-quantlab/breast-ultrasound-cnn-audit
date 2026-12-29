@@ -1,0 +1,18 @@
+{
+  "commit": "11cc4cae9a3207d51d6dcafe61f4d5220d1d2ebc",
+  "scenario": "B",
+  "fold": 0,
+  "seed": 0,
+  "seconds": [
+    72.8,
+    83.6
+  ],
+  "n_trainings": 60,
+  "estimated_hours": 1.3505836245127452,
+  "max_hours": 6,
+  "tensors_sha256": [
+    "5a1ed3e49bc9b8da1f27bac8948a1cb10bb0424f5b0070eb376d0897bddcc84b",
+    "5a1ed3e49bc9b8da1f27bac8948a1cb10bb0424f5b0070eb376d0897bddcc84b"
+  ],
+  "same_weights": true
+}
