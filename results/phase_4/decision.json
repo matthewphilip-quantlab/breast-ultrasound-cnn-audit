@@ -1,0 +1,10 @@
+{
+  "comparison": "AUROC(A) - AUROC(B), 457 images, mean over folds, mean logit of the seeds",
+  "estimate": 0.03094630619658434,
+  "ci_low": 0.013093725431375278,
+  "ci_high": 0.05767956644169558,
+  "test_images_with_twin": 135,
+  "decision": "H1 supported",
+  "illustration_mean_auroc": 0.9736502960640891,
+  "largest_difference_from_sklearn": 4.440892098500626e-16
+}
