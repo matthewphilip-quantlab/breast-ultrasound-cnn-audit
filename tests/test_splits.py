@@ -302,9 +302,10 @@ def test_external_reader_needs_the_freeze_file(cfg, name, tmp_path):
     assert external_root(cfg, name, tmp_path) == tmp_path / cfg["paths"][f"{name}_root"]
 
 
-def test_phase_1_scripts_are_locked_too(cfg):
-    if (ROOT / cfg["paths"]["freeze"]).exists():
-        pytest.skip("The project is frozen")
+def test_phase_1_scripts_are_locked_too(cfg, monkeypatch):
+    # FREEZE.json exists since Phase 6, so the scripts look for a file that does not.
+    cfg = {**cfg, "paths": {**cfg["paths"], "freeze": "no_such_freeze_file.json"}}
+    monkeypatch.setattr(busbra_overlay_sheet, "load_config", lambda: cfg)
     for call in (
         lambda: record_external.record_breast(cfg),
         lambda: record_external.record_busbra(cfg),

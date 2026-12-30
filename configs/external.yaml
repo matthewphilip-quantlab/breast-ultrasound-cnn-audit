@@ -1,0 +1,42 @@
+# Phase 6, evaluation on the external datasets. Frozen with the tag before any external data is opened.
+# Paths, class columns and expected counts come from configs/data.yaml and the manifests.
+# Preprocessing and evaluation settings come from configs/baselines.yaml.
+results: results/phase_6
+tag: freeze-v1
+
+model:                      # the 15 Phase 3 models, 5 folds x 3 seeds
+  architecture: resnet18
+  folds: [0, 1, 2, 3, 4]
+  seeds: [0, 1, 2]
+  threshold: results/phase_3/threshold.json   # also holds the BUSI recalibration
+  batch_size: 64            # as in Phase 3
+
+datasets:
+  breast:
+    image_column: Image_filename
+    busi_images: no_annotation    # 332 images
+    role: primary                 # decides H2
+    label: country, device, patients and labelling combined
+    bootstrap_stream: 1
+  busbra:
+    image_column: ID
+    busi_images: all_clean        # 457 images
+    role: secondary               # estimate and interval only
+    label: combined shift, including text and measurement lines
+    bootstrap_stream: 2
+
+one_image_per_patient:
+  n_repeats: 200
+  seed: 0
+
+busi_check:
+  max_difference: 1.0e-5    # largest logit difference from Phase 3
+
+# Every file below must be the same as in the tag.
+frozen_paths:
+  - src
+  - configs
+  - data/manifests
+  - requirements.txt
+  - FREEZE.json
+  - results/phase_3
