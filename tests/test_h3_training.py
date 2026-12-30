@@ -49,6 +49,17 @@ def test_jobs_and_settings_are_those_of_phase_3(settings):
     assert {**cfg, "models": record["models"]} == record  # only the weight folder differs
 
 
+def test_parts_share_the_jobs_and_only_the_full_run_writes_the_table(settings, monkeypatch):
+    done, written = [], []
+    monkeypatch.setattr(train_h3, "run_job", lambda job, *a, **k: done.append(job) or {"job": job})
+    monkeypatch.setattr(train_h3, "write_csv", lambda table, path: written.append(len(table)))
+    for i in (1, 2, 3):
+        train_h3.stage_train(*settings, None, None, part=(i, 3))
+    assert sorted(done) == sorted(j[0] for j in train_h3.jobs(settings[0])) and not written
+    train_h3.stage_train(*settings, None, None)
+    assert written == [90]
+
+
 def test_training_images_exclude_the_test_fold_and_the_purge_list(settings, data, tables):
     h3, (splits, purge) = settings[0], tables
     kept = set(pd.read_csv(ROOT / "results/phase_5/versions.csv")["image_id"])

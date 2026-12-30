@@ -6,6 +6,7 @@ augmentation. Finished trainings are kept, so an interrupted run continues.
 
 Run in this order:
     python -m src.train_h3 check
+    python -m src.train_h3 train --part 1/3    (optional, 2/3 and 3/3 at the same time)
     python -m src.train_h3 train
 """
 
@@ -155,25 +156,35 @@ def stage_check(h3, cfg, data, chosen):
         raise SystemExit("The training would take too long. Stop and report.")
 
 
-def stage_train(h3, cfg, data, chosen):
-    """Train every model and write the weight checksums."""
-    mark, rows = fingerprint(), []
-    for job, name, k, seed in jobs(h3):
+def stage_train(h3, cfg, data, chosen, part=(1, 1)):
+    """Train every model and write the weight checksums.
+
+    part=(i, n) trains only every n-th model and writes no table, so that n
+    processes can share the work. Each training depends only on its own seed.
+    """
+    (i, n), mark, rows = part, fingerprint(), []
+    for job, name, k, seed in jobs(h3)[i - 1 :: n]:
 
         def work():
             return train_job(name, k, seed, h3, cfg, data, chosen)
 
         rows.append(run_job(job, cfg, mark, work, save_weights=True))
-    write_csv(pd.DataFrame(rows), ROOT / h3["results"] / "weights.csv")
+    if n == 1:
+        write_csv(pd.DataFrame(rows), ROOT / h3["results"] / "weights.csv")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["check", "train"])
-    stage = parser.parse_args().stage
+    parser.add_argument("--part", default="1/1", help="i/n: train only this share")
+    args = parser.parse_args()
     git_commit()  # stops if code, configuration or data tables are not committed
     h3, cfg = load_settings_h3()
-    {"check": stage_check, "train": stage_train}[stage](h3, cfg, load_data(h3), read_chosen(cfg))
+    inputs = (h3, cfg, load_data(h3), read_chosen(cfg))
+    if args.stage == "check":
+        stage_check(*inputs)
+    else:
+        stage_train(*inputs, part=tuple(int(v) for v in args.part.split("/")))
 
 
 if __name__ == "__main__":
