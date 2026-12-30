@@ -1,0 +1,218 @@
+{
+  "commit": "dafcbb981be4a0454194cfcafa8fa2185f2ac0e8",
+  "config": {
+    "results": "results/phase_5",
+    "models": "models/phase_5",
+    "box": {
+      "side_percentile": 80,
+      "side": 128,
+      "grey": 114,
+      "max_canvas_share": 0.5
+    },
+    "annotations": {
+      "seed": 0,
+      "grey": 230,
+      "outline_grey": 20,
+      "marker_size": 0.026,
+      "marker_stroke": 0.0036,
+      "dot_size": 0.0028,
+      "dot_step": 0.0072,
+      "font_size": 0.036,
+      "font_bold": 0.001,
+      "outline": 0.0018,
+      "sides": [
+        "RT",
+        "LT"
+      ],
+      "places": [
+        "UOQ",
+        "UIQ",
+        "LOQ",
+        "LIQ",
+        "12",
+        "1-2",
+        "3",
+        "3-4",
+        "6",
+        "7-8",
+        "9",
+        "10-11"
+      ],
+      "text_top": [
+        0.75,
+        0.93
+      ],
+      "text_left": [
+        0.04,
+        0.6
+      ],
+      "max_tries": 200
+    },
+    "sheets": {
+      "n_images": 12,
+      "versions_seed": 0,
+      "annotations_seed": 1,
+      "annotation_cell": [
+        420,
+        350
+      ]
+    },
+    "training": {
+      "architecture": "resnet18",
+      "versions": [
+        "F",
+        "K",
+        "K+",
+        "M",
+        "M+"
+      ],
+      "text_free_model": "T",
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "check": {
+      "version": "K",
+      "fold": 0,
+      "seed": 0,
+      "max_hours": 6
+    },
+    "analysis": {
+      "comparisons": [
+        [
+          "K",
+          "M",
+          "primary"
+        ],
+        [
+          "K+",
+          "M+",
+          "secondary"
+        ]
+      ],
+      "text_primary": "both",
+      "threshold": "results/phase_3/threshold.json"
+    },
+    "input_size": 224
+  },
+  "training_config": {
+    "results": "results/phase_3",
+    "models": "models/phase_5",
+    "architectures": {
+      "resnet18": {
+        "weights": "IMAGENET1K_V1",
+        "last_block": [
+          "layer4",
+          "fc"
+        ]
+      },
+      "efficientnet_b0": {
+        "weights": "IMAGENET1K_V1",
+        "last_block": [
+          "features.7",
+          "features.8",
+          "classifier"
+        ]
+      }
+    },
+    "training": {
+      "device": "mps",
+      "optimizer": "adamw",
+      "weight_decay": 0.01,
+      "batch_size": 32,
+      "epochs": 30,
+      "schedule": "cosine",
+      "drop_last": true
+    },
+    "augmentation": {
+      "flip_probability": 0.5,
+      "max_rotation_deg": 10,
+      "scale": [
+        0.9,
+        1.1
+      ],
+      "max_brightness": 0.15,
+      "max_contrast": 0.15
+    },
+    "selection": {
+      "learning_rates": [
+        0.0001,
+        0.0003
+      ],
+      "scopes": [
+        "last_block",
+        "all"
+      ],
+      "inner_folds": 3,
+      "inner_seed": 0,
+      "training_seed": 0
+    },
+    "final": {
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "label_shuffle": {
+      "architecture": "resnet18",
+      "seed": 0,
+      "accepted_mean_auroc": [
+        0.4,
+        0.6
+      ]
+    },
+    "checks": {
+      "fold": 0,
+      "memorise": {
+        "n_images": 16,
+        "batch_size": 16,
+        "epochs": 200,
+        "learning_rate": 0.0003,
+        "max_loss": 0.01
+      },
+      "repeat": {
+        "learning_rate": 0.0003,
+        "scope": "all",
+        "seed": 0
+      },
+      "max_hours": 10
+    },
+    "threshold": {
+      "architecture": "resnet18",
+      "min_sensitivity": 0.9
+    },
+    "preprocess": {
+      "input_size": 224,
+      "weights": "IMAGENET1K_V1"
+    }
+  },
+  "evaluation": {
+    "n_bootstrap": 2000,
+    "bootstrap_seed": 0,
+    "confidence": 0.95,
+    "calibration_bins": 10
+  },
+  "sha256": {
+    "splits": "3c57af4666b8ddf9b79f3c0379fc2de85ddcce23a219f3ccf9a1bf4b810503d5",
+    "purge": "a829425a89ad8f408fe01c4ecd2c14785f9b8c16b136377c651a772dc166d18f",
+    "manifest": "83b1efbdb075b97d494ef62b4f2fcf117225c38be8472c034f1a0d0d25b93924"
+  },
+  "largest_difference_of_c_from_phase_3": 0.0,
+  "python": "3.13.9",
+  "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+  "training_device": "mps",
+  "prediction_device": "cpu",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pillow": "13.0.0",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "torch": "2.16.0",
+    "torchvision": "0.29.2"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "h3": {
+    "primary": {
+      "estimate": 0.2240239843596895,
+      "ci_low": 0.1611615336540223,
+      "ci_high": 0.2850863308415275
+    },
+    "secondary": {
+      "estimate": 0.202623609350583,
+      "ci_low": 0.14576450589763235,
+      "ci_high": 0.26106568897672927
+    },
+    "decision": "information outside the lesion; shortcut suspicion stronger but not proven"
+  },
+  "text": {
+    "annotation": "both",
+    "C": {
+      "mean_change": -2.5668364627675784,
+      "ci_low": -2.981677384682798,
+      "ci_high": -2.1593953079254256,
+      "decision": "affected by annotations"
+    },
+    "T": {
+      "mean_change": -0.9180809526094593,
+      "ci_low": -1.2371715673487858,
+      "ci_high": -0.5993529723223493,
+      "decision": "affected by annotations"
+    }
+  },
+  "threshold_logit": -2.7574723958969116,
+  "largest_difference_from_sklearn": 2.220446049250313e-16
+}
