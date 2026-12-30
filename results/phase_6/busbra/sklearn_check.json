@@ -1,0 +1,22 @@
+{
+  "one_image_per_patient/ensemble_15": {
+    "auroc": 2.220446049250313e-16,
+    "auprc": 9.992007221626409e-16,
+    "brier": 8.326672684688674e-17
+  },
+  "one_image_per_patient/per_fold_mean": {
+    "auroc": 2.220446049250313e-16,
+    "auprc": 1.1102230246251565e-15,
+    "brier": 5.551115123125783e-17
+  },
+  "mean_of_patient_images/ensemble_15": {
+    "auroc": 1.1102230246251565e-16,
+    "auprc": 1.1102230246251565e-16,
+    "brier": 0.0
+  },
+  "mean_of_patient_images/per_fold_mean": {
+    "auroc": 1.1102230246251565e-16,
+    "auprc": 1.1102230246251565e-16,
+    "brier": 2.7755575615628914e-17
+  }
+}

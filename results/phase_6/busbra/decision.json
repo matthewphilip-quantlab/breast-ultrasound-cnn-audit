@@ -1,0 +1,9 @@
+{
+  "dataset": "busbra",
+  "role": "secondary",
+  "label": "combined shift, including text and measurement lines",
+  "estimate": 0.1930324828210327,
+  "ci_low": 0.14598914171237812,
+  "ci_high": 0.23383686400095835,
+  "decision": null
+}
