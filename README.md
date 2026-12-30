@@ -2,7 +2,21 @@
 
 > **Research and portfolio project, not a diagnostic tool.**
 
-**Status: work in progress.** Phases 1–5 of 7 are finished. For Phase 6, the models and the evaluation code are frozen (tag `freeze-v1`). The external data have not been opened for testing, so there are no external results yet.
+**Status: work in progress.** Phases 1–6 of 7 are finished. Only the final report (Phase 7) is left.
+
+## Main result
+
+The model was developed on images from Egypt (BUSI) and then scored once on patients from Poland (BrEaST), with everything frozen beforehand.
+
+| Test images | AUROC (95% CI) |
+|---|---|
+| BUSI, 332 images without text (development performance) | 0.972 (0.950–0.991) |
+| BrEaST, 252 patients | 0.822 (0.771–0.867) |
+| **Difference** | **0.151 (0.101 to 0.204)** |
+
+- **Hypothesis H2, that the score drops on external data, is supported.** The lower limit of the CI is above 0.
+- **Sensitivity fell below its 90% target.** The threshold was chosen for a sensitivity of at least 90% on BUSI. On BrEaST it gave 78.0% (95% CI 71.4–84.3%).
+- The test does not show why the score dropped. See [Phase 6](#phase-6-does-the-score-drop-on-external-data).
 
 ## Purpose
 
@@ -13,11 +27,11 @@ This project classifies breast lesions on ultrasound images as benign or maligna
 
 A third question, tested in Phase 5, is whether there is information about the class outside the lesion, and whether text and measurement lines change the model's output. Poor results are reported too.
 
-## Results so far (Phases 1–5)
+## Results by phase
 
-All scores are **development performance** on BUSI, not performance on new patients. BUSI has no patient IDs, so images of one patient may be in both the training and the test data.
+All scores in Phases 1–5 are **development performance** on BUSI, not performance on new patients. BUSI has no patient IDs, so images of one patient may be in both the training and the test data.
 
-Scores are the mean AUROC over 5 test folds. Phases 2–4 use the same 457 clean images, and Phase 5 uses parts of them. The 95% confidence intervals (CI) come from 2,000 group bootstrap samples. They do not include the variation between training runs, so they may be too narrow. There is no correction for multiple tests.
+In Phases 2–5, scores are the mean AUROC over 5 test folds. Phases 2–4 use the same 457 clean images, and Phase 5 uses parts of them. In all phases, the 95% confidence intervals (CI) come from 2,000 bootstrap samples, of image groups in BUSI and of patients in the external data. They do not include the variation between training runs, so they may be too narrow. There is no correction for multiple tests.
 
 ### Phase 1: data and split
 
@@ -100,6 +114,54 @@ Reading: the model is affected by these annotations. It missed 28 malignant imag
 - Information outside the lesion can be clinically valid, for example in the surrounding tissue. The test does not show what the information is, so a shortcut is not proven.
 - The annotations are synthetic. The lines were drawn from the lesion masks and may differ from real ones, so the effect of real annotations may differ too.
 
+### Phase 6: does the score drop on external data?
+
+Each external dataset was scored once with the frozen Phase 3 ResNet-18 models. Nothing was trained or tuned on external data.
+
+**Primary test of H2: BrEaST.** Both sides use the same kind of model: the mean logit of 3 seeds per fold, then the mean AUROC over the 5 folds. The result is the table under [Main result](#main-result). BrEaST has no text or measurement lines, so it is compared with the 332 BUSI images without them. The difference of 0.151 (0.101 to 0.204) combines differences in country, device, patients and labelling.
+
+**Secondary: BUS-BRA.** This is an estimate only, without a decision. The difference is a **combined shift, including text and measurement lines**, which were found in 49 of 50 sampled BUS-BRA images.
+
+| Test images | AUROC (95% CI) |
+|---|---|
+| BUSI, all 457 clean images | 0.949 (0.913–0.975) |
+| BUS-BRA, 1,064 patients, one random image per patient, mean of 200 repeats | 0.756 (0.727–0.785) |
+| Difference | 0.193 (0.146 to 0.234) |
+
+**Main external performance: ensemble of all 15 models.** This is separate from H2. It must not be subtracted from the BUSI scores, because the ensemble was used only on external data. The recalibration was fitted on BUSI and applied unchanged. It does not change AUROC or AUPRC.
+
+| Metric | BrEaST (95% CI) | BUS-BRA (95% CI) |
+|---|---|---|
+| Prevalence of malignant | 38.9% | 32.1% |
+| AUROC | 0.841 (0.787–0.889) | 0.781 (0.748–0.813) |
+| AUPRC | 0.749 (0.676–0.823) | 0.627 (0.575–0.683) |
+| Brier score, before recalibration | 0.195 (0.158–0.236) | 0.209 (0.192–0.227) |
+| Brier score, after | 0.166 (0.138–0.196) | 0.178 (0.165–0.192) |
+| Calibration slope, before | 0.367 (0.278–0.488) | 0.354 (0.296–0.420) |
+| Calibration slope, after | 0.768 (0.581–1.021) | 0.740 (0.619–0.878) |
+| Calibration intercept, before | 1.360 (0.805–1.909) | 1.862 (1.625–2.095) |
+| Calibration intercept, after | 0.367 (0.128–0.597) | 0.498 (0.391–0.600) |
+
+The ideal slope is 1 and the ideal intercept is 0. After recalibration the estimates are closer to ideal, but the predicted probabilities of malignancy are still too low on average in both datasets.
+
+**Sensitivity and specificity** at the BUSI threshold, as the mean over the 5 fold models:
+
+| Dataset | Sensitivity (95% CI) | Specificity (95% CI) |
+|---|---|---|
+| BrEaST (98 malignant, 154 benign patients) | 78.0% (71.4–84.3%) | 72.1% (65.8–77.5%) |
+| BUS-BRA (342 malignant, 722 benign patients) | 66.9% (62.8–70.9%) | 71.7% (68.8–74.6%) |
+
+**Spread between folds.** On BrEaST, the AUROC of the 5 fold models ranges from 0.800 to 0.837. On BUS-BRA, the fold 4 model is much weaker than the others: AUROC 0.675 against 0.760–0.796, and sensitivity 46.2% against 70.3–74.5%. The cause was not investigated, because no new analysis was allowed after the scores were seen.
+
+**Limits of Phase 6**
+
+- The cause of the drop is not separated. Country, device, patients and labelling all differ, and in BUS-BRA also text and measurement lines.
+- BUSI has no patient IDs. Its score may be too high, which would make the differences too large.
+- BrEaST is small: 252 patients, 98 of them malignant.
+- The CIs do not include the variation between training runs.
+
+All tables, the spread between seeds and the BUS-BRA results per patient are in the [Phase 6 report](results/phase_6/REPORT.md) (in Indonesian) and in `results/phase_6/`.
+
 ## How the plan was locked
 
 The hypotheses, metrics and decision rules are in [PRD.md](PRD.md).
@@ -107,15 +169,15 @@ The hypotheses, metrics and decision rules are in [PRD.md](PRD.md).
 - Tag `prd-v1`: version 1.0, locked before any model was trained.
 - Tag `prd-v1.1`: version 1.1, after Phase 4 and before any Phase 5 training. It changes only details of hypothesis H3. The primary comparison and decision rule of H3 are unchanged.
 
-Every decision is dated in [DECISIONS.md](DECISIONS.md). In Phases 3, 4 and 5, the code and the weight checksums were committed before the test scores were computed. This repository became public after Phase 4, so the earlier dates come from the local git history and were not verified by a third party. The Phase 5 training, scoring and result commits were pushed together after scoring, so the same applies to their order.
+Every decision is dated in [DECISIONS.md](DECISIONS.md). In Phases 3, 4 and 5, the code and the weight checksums were committed before the test scores were computed. This repository became public after Phase 4, so the earlier dates come from the local git history and were not verified by a third party. The Phase 5 training, scoring and result commits were pushed together after scoring, so the same applies to their order. For Phase 6, the tag `freeze-v1` was pushed before the external data were opened. The Phase 6 results were pushed together after both datasets had been scored.
 
 ### Freeze before the external test
 
-- Tag `freeze-v1`: the models, threshold, recalibration, preprocessing and evaluation code are frozen. No model has seen or scored an external image.
+- Tag `freeze-v1`: the models, threshold, recalibration, preprocessing and evaluation code were frozen before any model had seen or scored an external image. They have not changed since.
 - [FREEZE.json](FREEZE.json) lists the checksums of the 15 ResNet-18 weight files, all code and settings, the library versions, and the checksums of both external datasets.
 - In Phase 1, only file counts, checksums, image sizes, formats and class counts were recorded from the external data. The one exception is a sheet of 50 random BUS-BRA images without labels, used to check for text and measurement lines.
-- `src/evaluate_external.py` stops if anything differs from the tag or from `FREEZE.json`. It scores each dataset once and logs every attempt.
-- The script was tested on made-up images only. On the BUSI test images it gives the same logits as Phase 3, within 0.00001.
+- `src/evaluate_external.py` stops if anything differs from the tag or from `FREEZE.json`. It scores each dataset once and logs every attempt in [attempts.csv](results/phase_6/attempts.csv). Each dataset has one attempt, which finished without an error. The log covers only this script and is a plain text file, so it is not proof on its own.
+- Before the external test, the script was tested only on made-up images and on BUSI. On the BUSI test images it gives the same logits as Phase 3, within 0.00001.
 
 ## Repository
 
@@ -134,7 +196,14 @@ The plan, decisions and reports are written in Indonesian. Images, masks and mod
 |---|---|---|
 | BUSI (Egypt) | Training and validation | [Paper](https://doi.org/10.1016/j.dib.2019.104863) |
 | BUSI problem list | Cleaning | [Paper](https://doi.org/10.1016/j.dib.2023.109247), [file list](https://doi.org/10.17632/k8t3gnx9h6.1) |
-| BrEaST (Poland) | External test, not used yet | [Paper](https://doi.org/10.1038/s41597-024-02984-z) |
-| BUS-BRA (Brazil) | External test, not used yet | [Paper](https://doi.org/10.1002/mp.16812), [data](https://zenodo.org/records/8231412) |
+| BrEaST (Poland) | External test, primary for H2 | [Paper](https://doi.org/10.1038/s41597-024-02984-z), [data](https://doi.org/10.7937/9WKK-Q141) |
+| BUS-BRA (Brazil) | External test, secondary | [Paper](https://doi.org/10.1002/mp.16812), [data](https://zenodo.org/records/8231412) |
 
 Please get the images from the original sources and follow their licences.
+
+### Licence and citation of the external datasets
+
+BrEaST and BUS-BRA are both licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The files `results/phase_6/breast/predictions.csv` and `results/phase_6/busbra/predictions.csv` contain the image names, the patient IDs of the dataset and the benign or malignant labels from these datasets. Changes made here: the labels are coded as 0 (benign) and 1 (malignant), the 4 normal images of BrEaST are left out, and the logits of the 15 models are added. The files contain no images and no other clinical data.
+
+- **BrEaST:** Pawłowska A, Ćwierz-Pieńkowska A, Domalik A, Jaguś D, Kasprzak P, Matkowski R, Fura Ł, Nowicki A, Żołek N. Curated benchmark dataset for ultrasound based breast lesion analysis. *Scientific Data* 11, 148 (2024). https://doi.org/10.1038/s41597-024-02984-z. Data: The Cancer Imaging Archive, https://doi.org/10.7937/9WKK-Q141
+- **BUS-BRA:** Gómez-Flores W, Gregorio-Calas MJ, Pereira WCA. BUS-BRA: A breast ultrasound dataset for assessing computer-aided diagnosis systems. *Medical Physics* 51(4), 3110–3123 (2024). https://doi.org/10.1002/mp.16812. Data: Zenodo, https://doi.org/10.5281/zenodo.8231412
