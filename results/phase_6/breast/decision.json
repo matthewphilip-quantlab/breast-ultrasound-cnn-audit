@@ -1,0 +1,9 @@
+{
+  "dataset": "breast",
+  "role": "primary",
+  "label": "country, device, patients and labelling combined",
+  "estimate": 0.1506254643903181,
+  "ci_low": 0.10114641542647469,
+  "ci_high": 0.2043933918216813,
+  "decision": "H2 supported"
+}
