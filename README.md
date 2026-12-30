@@ -2,7 +2,7 @@
 
 > **Research and portfolio project, not a diagnostic tool.**
 
-**Status: work in progress.** Phases 1–5 of 7 are finished. The external data tests have not been done yet.
+**Status: work in progress.** Phases 1–5 of 7 are finished. For Phase 6, the models and the evaluation code are frozen (tag `freeze-v1`). The external data have not been opened for testing, so there are no external results yet.
 
 ## Purpose
 
@@ -109,7 +109,13 @@ The hypotheses, metrics and decision rules are in [PRD.md](PRD.md).
 
 Every decision is dated in [DECISIONS.md](DECISIONS.md). In Phases 3, 4 and 5, the code and the weight checksums were committed before the test scores were computed. This repository became public after Phase 4, so the earlier dates come from the local git history and were not verified by a third party. The Phase 5 training, scoring and result commits were pushed together after scoring, so the same applies to their order.
 
-The two external datasets stay locked until the models, threshold and evaluation code are frozen. Each will be scored once.
+### Freeze before the external test
+
+- Tag `freeze-v1`: the models, threshold, recalibration, preprocessing and evaluation code are frozen. No model has seen or scored an external image.
+- [FREEZE.json](FREEZE.json) lists the checksums of the 15 ResNet-18 weight files, all code and settings, the library versions, and the checksums of both external datasets.
+- In Phase 1, only file counts, checksums, image sizes, formats and class counts were recorded from the external data. The one exception is a sheet of 50 random BUS-BRA images without labels, used to check for text and measurement lines.
+- `src/evaluate_external.py` stops if anything differs from the tag or from `FREEZE.json`. It scores each dataset once and logs every attempt.
+- The script was tested on made-up images only. On the BUSI test images it gives the same logits as Phase 3, within 0.00001.
 
 ## Repository
 
@@ -118,6 +124,7 @@ The two external datasets stay locked until the models, threshold and evaluation
 | `src/`, `configs/`, `tests/` | Code, settings and tests |
 | `data/manifests/` | Image lists, folds and checksums, without images |
 | `results/phase_N/` | Result tables and one report per phase |
+| `FREEZE.json` | Checksums of everything fixed before the external test |
 
 The plan, decisions and reports are written in Indonesian. Images, masks and model weights are not included.
 
