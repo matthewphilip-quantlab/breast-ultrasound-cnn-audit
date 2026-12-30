@@ -1,0 +1,33 @@
+# Phase 5, image versions for H3 and synthetic annotations. Fixed before any Phase 5 training.
+# The input size comes from configs/baselines.yaml.
+results: results/phase_5
+
+box:
+  side_percentile: 80       # of the longest lesion side at the input size, rounded up
+  side: 128                 # expected result, the code stops if the masks give another value
+  grey: 114                 # cover colour, 0-255
+  max_canvas_share: 0.50    # PRD: stop above this
+
+annotations:                # drawn on the grayscale image at its original resolution
+  seed: 0                   # each image has its own random stream [seed, row]
+  grey: 230
+  outline_grey: 20
+  # Sizes are shares of the longest image side
+  marker_size: 0.026        # full width of a plus sign
+  marker_stroke: 0.0036
+  dot_size: 0.0028
+  dot_step: 0.0072
+  font_size: 0.036
+  font_bold: 0.0010         # extra stroke that makes the font semi-bold
+  outline: 0.0018
+  sides: [RT, LT]
+  places: [UOQ, UIQ, LOQ, LIQ, "12", "1-2", "3", "3-4", "6", "7-8", "9", "10-11"]
+  text_top: [0.75, 0.93]    # range of the upper edge, share of the image height
+  text_left: [0.04, 0.60]   # range of the left edge, share of the image width
+  max_tries: 200            # positions tried to keep the text off the lesion
+
+sheets:
+  n_images: 12
+  versions_seed: 0
+  annotations_seed: 1
+  annotation_cell: [420, 350]

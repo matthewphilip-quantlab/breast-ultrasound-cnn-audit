@@ -1,0 +1,11 @@
+fold,label,n_clean,n_kept
+0,benign,55,48
+0,malignant,31,17
+1,benign,65,61
+1,malignant,31,20
+2,benign,62,53
+2,malignant,35,20
+3,benign,56,47
+3,malignant,29,23
+4,benign,58,52
+4,malignant,35,23

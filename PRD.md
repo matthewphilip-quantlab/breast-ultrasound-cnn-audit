@@ -1,7 +1,8 @@
 # PRD: Klasifikasi USG Payudara, Audit Kebocoran dan Generalisasi
 
-**Versi:** 1.0 (28 Desember 2026)
-**Status:** terkunci (tag `prd-v1`). Dikunci sebelum ada model yang dilatih, jadi belum ada hasil.
+**Versi:** 1.1 (30 Desember 2026)
+**Status:** terkunci. Versi 1.0 (28 Desember 2026, tag `prd-v1`) dikunci sebelum ada model yang dilatih, jadi belum ada hasil.
+**Perubahan di versi 1.1:** hanya rincian H3, yaitu ukuran kotak, warna penutup dan latar, dan satu keterbatasan baru. Diubah setelah Phase 4 dan sebelum ada training Phase 5, berdasarkan ukuran mask. Perbandingan utama dan aturan keputusan H3 tidak berubah.
 **Perubahan setelah dikunci:** rincian H3 masih boleh diubah karena masukan ahli sampai Phase 5 dimulai. Setiap perubahan dicatat di `DECISIONS.md` beserta alasannya.
 
 ## 1. Tujuan
@@ -106,13 +107,14 @@ Model dilatih ulang untuk tiap versi gambar:
 | Kode | Isi gambar |
 |---|---|
 | F | Utuh |
-| K | Benjolan ditutup kotak |
-| K+ | Kotak ditambah kolom dari kotak sampai tepi bawah gambar |
-| M | Kotak saja di latar polos |
-| M+ | Kotak dan kolom saja di latar polos |
+| K | Benjolan ditutup kotak abu-abu |
+| K+ | Kotak ditambah kolom selebar kotak sampai tepi bawah isi gambar |
+| M | Kotak abu-abu saja di latar hitam polos |
+| M+ | Kotak dan kolom abu-abu saja di latar hitam polos |
 
-- Kotak berbentuk persegi, berukuran sama di semua gambar, dan berpusat di benjolan. Sisinya adalah persentil 95 dari sisi terpanjang benjolan, dihitung setelah gambar diubah ke ukuran input.
-- Warna penutup abu-abu rata-rata, bukan hitam, karena hitam mirip bayangan USG.
+- Kotak berbentuk persegi, berukuran sama di semua gambar, dan berpusat di tengah kotak pembatas mask. Jika mask lebih dari satu, semuanya digabung. Sisinya adalah persentil 80 dari sisi terpanjang benjolan, dihitung setelah gambar diubah ke ukuran input: 128 piksel, atau 33% kanvas. Persentil 95 (181 piksel) tidak dipakai karena menutup 65% kanvas, melewati batas 50%.
+- Kotak dipotong di tepi isi gambar, jadi tidak pernah menutupi padding.
+- Warna penutup abu-abu 114, bukan hitam, karena hitam mirip bayangan USG. Penutup dipasang sebelum augmentasi.
 - Benjolan yang lebih besar dari kotak dikeluarkan dari **semua** versi, termasuk F.
 - Jika kotak menutup lebih dari 50% luas gambar, berhenti dan bahas ulang.
 
@@ -172,6 +174,7 @@ CI memakai bootstrap 2.000 kali. Unitnya kelompok di BUSI dan pasien di data lua
 - BUSI tidak punya ID pasien, jadi pasien yang sama mungkin ada di dua fold.
 - Rantai kembaran terpanjang berisi 17 gambar dan mungkin tidak semuanya benjolan yang sama. Akibatnya, efek H1 bisa terlihat lebih kecil dari yang sebenarnya.
 - Data latihnya kecil.
+- H3 hanya berlaku untuk benjolan kecil sampai sedang. Sekitar 91 dari 457 gambar, yang benjolannya lebih besar dari kotak, dikeluarkan dari semua versi.
 - Asal label BUSI tidak dijelaskan.
 - Penyebab penurunan di data luar tidak bisa dipisahkan.
 - Penentu H2 memakai BrEaST yang kecil. Jika selisih aslinya 0,07, power-nya hanya 48–64%, jadi hasil "tidak terbukti" cukup mungkin walaupun skornya memang turun.

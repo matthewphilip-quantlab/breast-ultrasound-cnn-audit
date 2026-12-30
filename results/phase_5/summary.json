@@ -1,0 +1,61 @@
+{
+  "box_side": 128,
+  "lesion_side_percentiles": {
+    "50": 78.12612612612612,
+    "80": 127.58638355240984,
+    "95": 180.8822467116957
+  },
+  "box_share_of_canvas": 0.32653061224489793,
+  "n_clean": 457,
+  "n_kept": 364,
+  "n_removed": 93,
+  "n_boxes_cut": 253,
+  "n_boxes_cut_in_width": 72,
+  "n_boxes_cut_in_height": 233,
+  "visible_share_of_box": {
+    "mean": 0.8896133925888564,
+    "median": 0.91015625,
+    "min": 0.5406494140625,
+    "max": 1.0,
+    "n_above_half": 364,
+    "benign": 0.8815569530501677,
+    "malignant": 0.9100282539441747
+  },
+  "share_of_boxes_cut_by_class": {
+    "benign": 0.7203065134099617,
+    "malignant": 0.6310679611650486
+  },
+  "covered_share_of_content": {
+    "K": {
+      "mean": 0.3657637635166411,
+      "median": 0.36623718209184764,
+      "min": 0.2088345864661654,
+      "max": 0.5661861074705111,
+      "n_above_half": 9
+    },
+    "K+": {
+      "mean": 0.5459760705695559,
+      "median": 0.5714285714285714,
+      "min": 0.3594827586206897,
+      "max": 0.889763779527559,
+      "n_above_half": 295
+    }
+  },
+  "covered_share_of_content_by_class": {
+    "benign": {
+      "covered_k": 0.36172632353049095,
+      "covered_k_plus": 0.547420665310105
+    },
+    "malignant": {
+      "covered_k": 0.3759945580446524,
+      "covered_k_plus": 0.5423154955473879
+    }
+  },
+  "n_annotated": 332,
+  "n_annotated_with_several_masks": 12,
+  "n_texts_touching_lesion": 6,
+  "share_of_rt_labels_by_class": {
+    "benign": 0.4926829268292683,
+    "malignant": 0.49606299212598426
+  }
+}
