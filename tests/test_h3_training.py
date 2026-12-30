@@ -127,10 +127,16 @@ def test_evaluation_inputs_of_the_plain_images_are_those_of_phase_3(settings, da
 
 
 def test_every_image_gets_the_model_of_its_own_test_fold(settings, data, monkeypatch):
+    """Each fold is also predicted as one batch, so no small last batch is left."""
     table = data[2]
+
+    def fake(fold, x, batch_size):
+        assert batch_size == len(x)
+        return x[:, 0].numpy() + fold
+
     weights = pd.DataFrame({"seed": 0, "fold": list(FOLDS)})
     monkeypatch.setattr(evaluate_h3, "load_model", lambda row, cfg: row.fold)
-    monkeypatch.setattr(evaluate_h3, "predict_inputs", lambda fold, x: x[:, 0].numpy() + fold)
+    monkeypatch.setattr(evaluate_h3, "predict_inputs", fake)
     inputs = {"a": torch.arange(len(table), dtype=torch.float64)[:, None]}
     result = evaluate_h3.predict_folds(weights, table, inputs, settings[1])[0]["a"]
     assert np.array_equal(result["logit"], np.arange(len(table)) + table["fold"])

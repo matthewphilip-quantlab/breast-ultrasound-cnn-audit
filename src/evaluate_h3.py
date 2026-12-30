@@ -74,7 +74,11 @@ def annotated_inputs(annotations, h3, preprocess):
 
 
 def predict_folds(weights, table, inputs, cfg):
-    """Return {seed: {key: prediction table}}; every image gets the model of its test fold."""
+    """Return {seed: {key: prediction table}}; every image gets the model of its test fold.
+
+    A fold is predicted as one batch. A last batch of only a few images rounds
+    differently on the CPU, which moved some logits by about 2e-6 from Phase 3.
+    """
     result, fold = {}, table["fold"].to_numpy()
     for seed, rows in weights.groupby("seed"):
         if sorted(rows["fold"]) != sorted(set(fold)):
@@ -83,7 +87,7 @@ def predict_folds(weights, table, inputs, cfg):
         for row in rows.itertuples():
             model, test = load_model(row, cfg), np.flatnonzero(fold == row.fold)
             for k, x in inputs.items():
-                logit[k][test] = predict_inputs(model, x[test])
+                logit[k][test] = predict_inputs(model, x[test], len(test))
         result[int(seed)] = {k: with_logit(table[BASE], v) for k, v in logit.items()}
     return result
 
