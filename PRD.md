@@ -174,7 +174,7 @@ CI memakai bootstrap 2.000 kali. Unitnya kelompok di BUSI dan pasien di data lua
 - BUSI tidak punya ID pasien, jadi pasien yang sama mungkin ada di dua fold.
 - Rantai kembaran terpanjang berisi 17 gambar dan mungkin tidak semuanya benjolan yang sama. Akibatnya, efek H1 bisa terlihat lebih kecil dari yang sebenarnya.
 - Data latihnya kecil.
-- H3 hanya berlaku untuk benjolan kecil sampai sedang. Sekitar 91 dari 457 gambar, yang benjolannya lebih besar dari kotak, dikeluarkan dari semua versi.
+- H3 hanya berlaku untuk benjolan kecil sampai sedang. 93 dari 457 gambar, yang benjolannya lebih besar dari kotak, dikeluarkan dari semua versi.
 - Asal label BUSI tidak dijelaskan.
 - Penyebab penurunan di data luar tidak bisa dipisahkan.
 - Penentu H2 memakai BrEaST yang kecil. Jika selisih aslinya 0,07, power-nya hanya 48–64%, jadi hasil "tidak terbukti" cukup mungkin walaupun skornya memang turun.
