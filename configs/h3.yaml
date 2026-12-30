@@ -1,6 +1,7 @@
 # Phase 5, image versions for H3 and synthetic annotations. Fixed before any Phase 5 training.
 # The input size comes from configs/baselines.yaml.
 results: results/phase_5
+models: models/phase_5      # weights and job records, local only
 
 box:
   side_percentile: 80       # of the longest lesion side at the input size, rounded up
@@ -31,3 +32,25 @@ sheets:
   versions_seed: 0
   annotations_seed: 1
   annotation_cell: [420, 350]
+
+# Part B: training and analysis. Fixed before any Phase 5 training.
+# Training, augmentation and preprocessing are those of configs/cnn.yaml.
+# The evaluation settings are those of configs/baselines.yaml.
+training:
+  architecture: resnet18    # rate and scope per fold: results/phase_3/chosen_config.csv
+  versions: [F, K, K+, M, M+]   # scenario C images that are also in versions.csv
+  text_free_model: T        # scenario C images without real annotations, all lesion sizes
+  seeds: [0, 1, 2]
+
+check:
+  version: K
+  fold: 0
+  seed: 0
+  max_hours: 6
+
+analysis:
+  comparisons:              # [a, b, role], AUROC(a) - AUROC(b)
+    - [K, M, primary]
+    - [K+, M+, secondary]
+  text_primary: both        # logit of this annotation minus the original image
+  threshold: results/phase_3/threshold.json

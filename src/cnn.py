@@ -124,16 +124,17 @@ def steps_per_epoch(n_images, params):
 
 
 def train_model(paths, y, arch, arch_cfg, learning_rate, scope, seed, training, preprocess,
-                augmentation):
+                augmentation, load_pixels=load_training_pixels):
     """Train one model for a fixed number of epochs.
 
     augmentation=None turns augmentation off (memorisation check only).
+    load_pixels(paths, size) gives the pixels and content masks before augmentation.
     Returns (model in eval mode, mean training loss per epoch).
     """
     device = torch.device(training["device"])
     torch.manual_seed(seed)
     rng = torch.Generator().manual_seed(seed)
-    pixels, masks = load_training_pixels(paths, preprocess["input_size"])
+    pixels, masks = load_pixels(paths, preprocess["input_size"])
     target = torch.tensor(np.array(y), dtype=torch.float32)
 
     model = build_model(arch, arch_cfg).to(device)
@@ -169,9 +170,13 @@ def train_model(paths, y, arch, arch_cfg, learning_rate, scope, seed, training, 
 
 def predict(model, paths, preprocess, batch_size=64):
     """Return one logit per image, without augmentation and in eval mode."""
+    return predict_inputs(model, load_evaluation_inputs(paths, preprocess), batch_size)
+
+
+def predict_inputs(model, x, batch_size=64):
+    """Return one logit per prepared model input, in eval mode."""
     model.eval()
     device = next(model.parameters()).device
-    x = load_evaluation_inputs(paths, preprocess)
     with torch.inference_mode():
         logits = [model(b.to(device)).squeeze(1).cpu() for b in x.split(batch_size)]
     return torch.cat(logits).double().numpy()
