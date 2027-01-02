@@ -286,7 +286,7 @@ The model is **not for clinical use**.
 
 ## 9. Changes to the plan
 
-The plan is [`PRD.md`](../PRD.md). Version 1.0 was locked before any model was trained (tag `prd-v1`). Version 1.1 followed after Phase 4 (tag `prd-v1.1`). Times are Sydney time (AEDT).
+The plan is [`PRD.md`](../PRD.md). Version 1.0 was locked before any model was trained (tag `prd-v1`). Version 1.1 followed after Phase 4 (tag `prd-v1.1`). Times are Melbourne time (AEDT).
 
 ### Before any model was trained
 
@@ -353,7 +353,7 @@ AI did a large part of this work. The roles were:
 |---|---|
 | **Claude Code** (AI coding agent) | Wrote the code and tests, ran the training and evaluation, and wrote the phase reports and this report. Chose technical details that the instructions left open. Rated all 350 candidate pairs before Philip looked at them |
 | **Claude in a chat** (AI assistant) | Helped design the study and audited the phases. Counted the text in the sheet of 50 BUS-BRA images |
-| **Philip Matthew** | Made the decisions on the plan and its changes, and approved each phase. Checked 137 of the 350 candidate pairs by eye. Approved the example images of Phase 5. Kept the external data away and allowed their one-time use |
+| **Philip Matthew** | Brought the first design to the chat: the hypotheses H1, H2 and H3, the choice of BUSI and BrEaST, the baselines and the metrics. Made the decisions on the plan and its changes, and approved each phase. Checked 137 of the 350 candidate pairs by eye. Approved the example images of Phase 5. Kept the external data away and allowed their one-time use |
 
 **What the decision log shows.** Up to the end of Phase 6, [`DECISIONS.md`](../DECISIONS.md) has 96 entries:
 
@@ -367,9 +367,10 @@ AI did a large part of this work. The roles were:
 **Limits of this record:**
 
 - The log does not list the design and audit work in the chat separately. It records those decisions under Philip's name. It mentions the chat only for the BUS-BRA count. The role of the chat is described here as Philip stated it.
+- Philip brought the first design to the chat before this repository was created. This comes from Philip's own statement, not from `DECISIONS.md`.
 - It has separate approval entries only for Phases 1, 5 and 6.
 - Claude's ratings did not decide the status of any pair, but they decided which pairs Philip checked. Philip did not see them while checking, but knew that most pairs on the list had been rated as the same.
-- Philip and Claude gave the same answer (same or different) on 75.4% of 134 compared pairs. This is not an accuracy.
+- Philip and Claude gave the same answer (same or different) on 75.4% of 134 compared pairs. The other 3 of the 137 checked pairs are not counted, as Philip decided ([`configs/data.yaml`](../configs/data.yaml)). This is not an accuracy.
 - The code was written and tested by the same AI. The phase audits were done by Philip with an AI assistant, not by an independent person.
 
 ## 12. Sources
