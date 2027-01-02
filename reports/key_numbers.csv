@@ -1,0 +1,141 @@
+name,label,format,file,select,column
+n_raw,"BUSI, raw benign and malignant images",integer,results/phase_1/count_check.csv,label=total;quantity=is_raw,actual
+n_clean,"BUSI, clean images",integer,results/phase_1/count_check.csv,label=total;quantity=is_clean,actual
+n_clean_b,"BUSI, clean benign images",integer,results/phase_1/count_check.csv,label=benign;quantity=clean,actual
+n_clean_m,"BUSI, clean malignant images",integer,results/phase_1/count_check.csv,label=malignant;quantity=clean,actual
+n_notext_b,"BUSI, clean benign images without text or lines",integer,results/phase_1/count_check.csv,label=benign;quantity=clean_no_annotation,actual
+n_notext_m,"BUSI, clean malignant images without text or lines",integer,results/phase_1/count_check.csv,label=malignant;quantity=clean_no_annotation,actual
+n_notext,"BUSI, clean images without text or lines",integer,results/phase_5/summary.json,path=,n_annotated
+n_audit,Candidate pairs checked by Philip,rows,data/manifests/pair_audit.csv,,
+n_unchecked,Candidate pairs not checked by Philip,integer,results/phase_1/review_agreement.json,path=,n_not_reviewed
+n_twin,Test images with a twin in scenario A,integer,results/phase_4/decision.json,path=,test_images_with_twin
+n_h3,Clean images used for H3,integer,results/phase_5/summary.json,path=,n_kept
+n_h3_out,Clean images left out of H3,integer,results/phase_5/summary.json,path=,n_removed
+n_breast,"BrEaST, patients scored",integer,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=auroc,n_patients
+prev_breast,"BrEaST, prevalence of malignant",percent,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=auroc,prevalence
+n_busbra,"BUS-BRA, patients scored",integer,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=auroc,n_patients
+prev_busbra,"BUS-BRA, prevalence of malignant",percent,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=auroc,prevalence
+agree,Same answer of Claude and Philip (same or different),hundred,results/phase_1/review_agreement.json,path=agreement.all,percent_same_decision
+b_image_size,"Image size only, AUROC",score,results/phase_2/metrics.csv,baseline=image_size;subset=all_clean;metric=auroc,estimate
+b_texture,"Texture features, AUROC",score,results/phase_2/metrics.csv,baseline=texture;subset=all_clean;metric=auroc,estimate
+b_resnet18_frozen,"Frozen ResNet-18, AUROC",score,results/phase_2/metrics.csv,baseline=resnet18_frozen;subset=all_clean;metric=auroc,estimate
+b_has_annotation,"Presence of text or lines only, AUROC",score,results/phase_2/metrics.csv,baseline=has_annotation;subset=all_clean;metric=auroc,estimate
+shuffle2,Mean AUROC after shuffling the training labels 100 times,quote,results/phase_2/REPORT.md,"quote=0,502",
+c_resnet18,"ResNet-18, AUROC, all clean images",score,results/phase_3/metrics.csv,model=resnet18;subset=all_clean;metric=auroc,estimate
+c_nt_resnet18,"ResNet-18, AUROC, images without text",score,results/phase_3/metrics.csv,model=resnet18;subset=no_annotation;metric=auroc,estimate
+c_efficientnet_b0,"EfficientNet-B0, AUROC, all clean images",score,results/phase_3/metrics.csv,model=efficientnet_b0;subset=all_clean;metric=auroc,estimate
+c_wt,"ResNet-18, AUROC, images with text (exploratory)",score,results/phase_3/metrics.csv,model=resnet18;subset=with_annotation;metric=auroc,estimate
+c_auprc,"ResNet-18, AUPRC, all clean images",score,results/phase_3/metrics.csv,model=resnet18;subset=all_clean;metric=auprc,estimate
+c_brier,"ResNet-18, Brier score, all clean images",score,results/phase_3/metrics.csv,model=resnet18;subset=all_clean;metric=brier,estimate
+c_calibration_slope,"ResNet-18, calibration slope, all clean images",score,results/phase_3/metrics.csv,model=resnet18;subset=all_clean;metric=calibration_slope,estimate
+c_calibration_intercept,"ResNet-18, calibration intercept, all clean images",score,results/phase_3/metrics.csv,model=resnet18;subset=all_clean;metric=calibration_intercept,estimate
+d_frozen,"ResNet-18 − frozen ResNet-18, AUROC",difference,results/phase_3/paired_differences.csv,model_a=resnet18;model_b=resnet18_frozen;subset=all_clean;metric=auroc,estimate
+d_frozen_wt,"ResNet-18 − frozen ResNet-18, AUROC, images with text (exploratory)",difference,results/phase_3/paired_differences.csv,model_a=resnet18;model_b=resnet18_frozen;subset=with_annotation;metric=auroc,estimate
+d_eff,"EfficientNet-B0 − ResNet-18, AUROC",difference,results/phase_3/paired_differences.csv,model_a=efficientnet_b0;model_b=resnet18;subset=all_clean;metric=auroc,estimate
+thr,"Fixed threshold, logit",decimal,results/phase_3/threshold.json,path=,threshold_logit
+thr_p,"Fixed threshold, probability",decimal,results/phase_3/threshold.json,path=,threshold_probability
+rec_i,"Recalibration, intercept",decimal,results/phase_3/threshold.json,path=recalibration,intercept
+rec_s,"Recalibration, slope",decimal,results/phase_3/threshold.json,path=recalibration,slope
+busi_sens,"BUSI, sensitivity, all clean images",rate,results/phase_3/threshold.json,path=operating_point.all_clean.sensitivity,estimate
+busi_spec,"BUSI, specificity, all clean images",rate,results/phase_3/threshold.json,path=operating_point.all_clean.specificity,estimate
+h1_A,"Scenario A, AUROC",score,results/phase_4/metrics.csv,scenario=A;metric=auroc,estimate
+h1_B,"Scenario B, AUROC",score,results/phase_4/metrics.csv,scenario=B;metric=auroc,estimate
+h1_C,"Scenario C, AUROC",score,results/phase_4/metrics.csv,scenario=C;metric=auroc,estimate
+h1_C2,"Scenario C2, AUROC",score,results/phase_4/metrics.csv,scenario=C2;metric=auroc,estimate
+h1_AB,"A − B, AUROC",difference,results/phase_4/paired_differences.csv,scenario_a=A;scenario_b=B;metric=auroc,estimate
+h1_BC,"B − C, AUROC",difference,results/phase_4/paired_differences.csv,scenario_a=B;scenario_b=C;metric=auroc,estimate
+h1_C2C,"C2 − C, AUROC",difference,results/phase_4/paired_differences.csv,scenario_a=C2;scenario_b=C;metric=auroc,estimate
+h1_with_twin_auroc_a,"A, AUROC, test images with a twin",score,results/phase_4/twin_subsets.csv,images=with_twin;quantity=auroc_a,estimate
+h1_with_twin_auroc_b,"B, AUROC, test images with a twin",score,results/phase_4/twin_subsets.csv,images=with_twin;quantity=auroc_b,estimate
+h1_with_twin_difference,"A − B, AUROC, test images with a twin",difference,results/phase_4/twin_subsets.csv,images=with_twin;quantity=difference,estimate
+h1_without_twin_auroc_a,"A, AUROC, test images without a twin",score,results/phase_4/twin_subsets.csv,images=without_twin;quantity=auroc_a,estimate
+h1_without_twin_auroc_b,"B, AUROC, test images without a twin",score,results/phase_4/twin_subsets.csv,images=without_twin;quantity=auroc_b,estimate
+h1_without_twin_difference,"A − B, AUROC, test images without a twin",difference,results/phase_4/twin_subsets.csv,images=without_twin;quantity=difference,estimate
+mar_with_twin,"Mean logit margin A − B, test images with a twin (exploratory)",logit,results/phase_4/margins.csv,images=with_twin,mean_margin
+mar_without_twin,"Mean logit margin A − B, test images without a twin (exploratory)",logit,results/phase_4/margins.csv,images=without_twin,mean_margin
+h1_ill,"Random split of the raw images, mean AUROC (illustration)",decimal,results/phase_4/decision.json,path=,illustration_mean_auroc
+ceil,Largest possible AUROC gain in C from perfect scores on the twin images,quote,DECISIONS.md,"quote=0,025",
+h3_F_all_h3,"Version F, AUROC, 364 images",score,results/phase_5/h3_metrics.csv,version=F;subset=all_h3;metric=auroc,estimate
+h3_F_no_annotation,"Version F, AUROC, 259 images without text",score,results/phase_5/h3_metrics.csv,version=F;subset=no_annotation;metric=auroc,estimate
+h3_K_all_h3,"Version K, AUROC, 364 images",score,results/phase_5/h3_metrics.csv,version=K;subset=all_h3;metric=auroc,estimate
+h3_K_no_annotation,"Version K, AUROC, 259 images without text",score,results/phase_5/h3_metrics.csv,version=K;subset=no_annotation;metric=auroc,estimate
+h3_K+_all_h3,"Version K+, AUROC, 364 images",score,results/phase_5/h3_metrics.csv,version=K+;subset=all_h3;metric=auroc,estimate
+h3_K+_no_annotation,"Version K+, AUROC, 259 images without text",score,results/phase_5/h3_metrics.csv,version=K+;subset=no_annotation;metric=auroc,estimate
+h3_M_all_h3,"Version M, AUROC, 364 images",score,results/phase_5/h3_metrics.csv,version=M;subset=all_h3;metric=auroc,estimate
+h3_M_no_annotation,"Version M, AUROC, 259 images without text",score,results/phase_5/h3_metrics.csv,version=M;subset=no_annotation;metric=auroc,estimate
+h3_M+_all_h3,"Version M+, AUROC, 364 images",score,results/phase_5/h3_metrics.csv,version=M+;subset=all_h3;metric=auroc,estimate
+h3_M+_no_annotation,"Version M+, AUROC, 259 images without text",score,results/phase_5/h3_metrics.csv,version=M+;subset=no_annotation;metric=auroc,estimate
+h3_KM_all_h3,"K − M, AUROC, 364 images",difference,results/phase_5/h3_differences.csv,version_a=K;version_b=M;subset=all_h3;metric=auroc,estimate
+h3_KM_no_annotation,"K − M, AUROC, 259 images without text",difference,results/phase_5/h3_differences.csv,version_a=K;version_b=M;subset=no_annotation;metric=auroc,estimate
+h3_K+M+_all_h3,"K+ − M+, AUROC, 364 images",difference,results/phase_5/h3_differences.csv,version_a=K+;version_b=M+;subset=all_h3;metric=auroc,estimate
+h3_K+M+_no_annotation,"K+ − M+, AUROC, 259 images without text",difference,results/phase_5/h3_differences.csv,version_a=K+;version_b=M+;subset=no_annotation;metric=auroc,estimate
+kmin,Smallest K − M of one fold,quote,results/phase_5/REPORT.md,"quote=0,107",
+kmax,Largest K − M of one fold,quote,results/phase_5/REPORT.md,"quote=0,321",
+kpmin,Smallest K+ − M+ of one fold,quote,results/phase_5/REPORT.md,"quote=0,004",
+kpmax,Largest K+ − M+ of one fold,quote,results/phase_5/REPORT.md,"quote=0,379",
+log_C_both_all,"Model C, mean logit change, text and lines, all images",logit,results/phase_5/text_logit_change.csv,model=C;annotation=both;images=all,mean_change
+log_C_both_benign,"Model C, mean logit change, text and lines, benign images",logit,results/phase_5/text_logit_change.csv,model=C;annotation=both;images=benign,mean_change
+log_C_both_malignant,"Model C, mean logit change, text and lines, malignant images",logit,results/phase_5/text_logit_change.csv,model=C;annotation=both;images=malignant,mean_change
+log_C_lines_all,"Model C, mean logit change, lines only, all images",logit,results/phase_5/text_logit_change.csv,model=C;annotation=lines;images=all,mean_change
+log_C_text_all,"Model C, mean logit change, text only, all images",logit,results/phase_5/text_logit_change.csv,model=C;annotation=text;images=all,mean_change
+log_T_both_all,"Model T, mean logit change, text and lines, all images",logit,results/phase_5/text_logit_change.csv,model=T;annotation=both;images=all,mean_change
+log_T_lines_all,"Model T, mean logit change, lines only, all images",logit,results/phase_5/text_logit_change.csv,model=T;annotation=lines;images=all,mean_change
+log_T_text_all,"Model T, mean logit change, text only, all images",logit,results/phase_5/text_logit_change.csv,model=T;annotation=text;images=all,mean_change
+ta_C_both,"Model C, AUROC change, text and lines",difference,results/phase_5/text_metric_changes.csv,model=C;annotation=both;metric=auroc,estimate
+ta_C_lines,"Model C, AUROC change, lines only",difference,results/phase_5/text_metric_changes.csv,model=C;annotation=lines;metric=auroc,estimate
+ta_C_text,"Model C, AUROC change, text only",difference,results/phase_5/text_metric_changes.csv,model=C;annotation=text;metric=auroc,estimate
+ta_T_both,"Model T, AUROC change, text and lines",difference,results/phase_5/text_metric_changes.csv,model=T;annotation=both;metric=auroc,estimate
+ta_T_lines,"Model T, AUROC change, lines only",difference,results/phase_5/text_metric_changes.csv,model=T;annotation=lines;metric=auroc,estimate
+ta_T_text,"Model T, AUROC change, text only",difference,results/phase_5/text_metric_changes.csv,model=T;annotation=text;metric=auroc,estimate
+op_original_sensitivity,"Model C, sensitivity, original images",count,results/phase_5/text_operating_points.csv,model=C;annotation=original;metric=sensitivity,estimate
+op_both_sensitivity,"Model C, sensitivity, text and lines",count,results/phase_5/text_operating_points.csv,model=C;annotation=both;metric=sensitivity,estimate
+oc_both_sensitivity,"Model C, change in sensitivity in percentage points, text and lines",points,results/phase_5/text_operating_changes.csv,model=C;annotation=both;metric=sensitivity,difference
+op_original_specificity,"Model C, specificity, original images",count,results/phase_5/text_operating_points.csv,model=C;annotation=original;metric=specificity,estimate
+op_both_specificity,"Model C, specificity, text and lines",count,results/phase_5/text_operating_points.csv,model=C;annotation=both;metric=specificity,estimate
+oc_both_specificity,"Model C, change in specificity in percentage points, text and lines",points,results/phase_5/text_operating_changes.csv,model=C;annotation=both;metric=specificity,difference
+oc_lines_specificity,"Model C, change in specificity in percentage points, lines only",points,results/phase_5/text_operating_changes.csv,model=C;annotation=lines;metric=specificity,difference
+n_missed,Malignant images that became wrong with text and lines,integer,results/phase_5/text_operating_changes.csv,model=C;annotation=both;metric=sensitivity,n_became_wrong
+h2_breast_busi,"BUSI without text, AUROC, BUSI side of H2",score,results/phase_6/breast/h2.csv,quantity=auroc_busi_no_annotation,estimate
+h2_breast_ext,"BrEaST, AUROC, mean of the fold models",score,results/phase_6/breast/h2.csv,quantity=auroc_breast,estimate
+h2_breast,"BUSI − BrEaST, AUROC",difference,results/phase_6/breast/h2.csv,quantity=difference,estimate
+e_breast_auroc_before,"BrEaST, ensemble, AUROC",score,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=auroc,estimate
+e_breast_auprc_before,"BrEaST, ensemble, AUPRC",score,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=auprc,estimate
+e_breast_brier_before,"BrEaST, ensemble, Brier score, before recalibration",score,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=brier,estimate
+e_breast_brier_after,"BrEaST, ensemble, Brier score, after recalibration",score,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=after;metric=brier,estimate
+e_breast_calibration_slope_before,"BrEaST, ensemble, calibration slope, before recalibration",score,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=calibration_slope,estimate
+e_breast_calibration_slope_after,"BrEaST, ensemble, calibration slope, after recalibration",score,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=after;metric=calibration_slope,estimate
+e_breast_calibration_intercept_before,"BrEaST, ensemble, calibration intercept, before recalibration",score,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=calibration_intercept,estimate
+e_breast_calibration_intercept_after,"BrEaST, ensemble, calibration intercept, after recalibration",score,results/phase_6/breast/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=after;metric=calibration_intercept,estimate
+e_breast_sensitivity,"BrEaST, sensitivity at the BUSI threshold",rate,results/phase_6/breast/operating_points.csv,images=one_image_per_patient;model=per_fold_mean;metric=sensitivity,estimate
+e_breast_specificity,"BrEaST, specificity at the BUSI threshold",rate,results/phase_6/breast/operating_points.csv,images=one_image_per_patient;model=per_fold_mean;metric=specificity,estimate
+h2_busbra_busi,"BUSI, all clean images, AUROC, BUSI side of H2",score,results/phase_6/busbra/h2.csv,quantity=auroc_busi_all_clean,estimate
+h2_busbra_ext,"BUS-BRA, AUROC, mean of the fold models",score,results/phase_6/busbra/h2.csv,quantity=auroc_busbra,estimate
+h2_busbra,"BUSI − BUS-BRA, AUROC",difference,results/phase_6/busbra/h2.csv,quantity=difference,estimate
+e_busbra_auroc_before,"BUS-BRA, ensemble, AUROC",score,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=auroc,estimate
+e_busbra_auprc_before,"BUS-BRA, ensemble, AUPRC",score,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=auprc,estimate
+e_busbra_brier_before,"BUS-BRA, ensemble, Brier score, before recalibration",score,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=brier,estimate
+e_busbra_brier_after,"BUS-BRA, ensemble, Brier score, after recalibration",score,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=after;metric=brier,estimate
+e_busbra_calibration_slope_before,"BUS-BRA, ensemble, calibration slope, before recalibration",score,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=calibration_slope,estimate
+e_busbra_calibration_slope_after,"BUS-BRA, ensemble, calibration slope, after recalibration",score,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=after;metric=calibration_slope,estimate
+e_busbra_calibration_intercept_before,"BUS-BRA, ensemble, calibration intercept, before recalibration",score,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=before;metric=calibration_intercept,estimate
+e_busbra_calibration_intercept_after,"BUS-BRA, ensemble, calibration intercept, after recalibration",score,results/phase_6/busbra/metrics.csv,images=one_image_per_patient;model=ensemble_15;recalibration=after;metric=calibration_intercept,estimate
+e_busbra_sensitivity,"BUS-BRA, sensitivity at the BUSI threshold",rate,results/phase_6/busbra/operating_points.csv,images=one_image_per_patient;model=per_fold_mean;metric=sensitivity,estimate
+e_busbra_specificity,"BUS-BRA, specificity at the BUSI threshold",rate,results/phase_6/busbra/operating_points.csv,images=one_image_per_patient;model=per_fold_mean;metric=specificity,estimate
+e_mean_img,"BUS-BRA, ensemble, AUROC, mean of all images of a patient (additional)",score,results/phase_6/busbra/metrics.csv,images=mean_of_patient_images;model=ensemble_15;recalibration=before;metric=auroc,estimate
+fb_lo,"BrEaST, lowest AUROC of one fold model",decimal,results/phase_6/breast/spread.csv,unit=fold;value=4,auroc
+fb_hi,"BrEaST, highest AUROC of one fold model",decimal,results/phase_6/breast/spread.csv,unit=fold;value=3,auroc
+fu_lo,"BUS-BRA, AUROC of the fold 4 model",decimal,results/phase_6/busbra/spread.csv,unit=fold;value=4,auroc
+fu_2,"BUS-BRA, lowest AUROC of the other fold models",decimal,results/phase_6/busbra/spread.csv,unit=fold;value=3,auroc
+fu_hi,"BUS-BRA, highest AUROC of one fold model",decimal,results/phase_6/busbra/spread.csv,unit=fold;value=0,auroc
+fu_sens,"BUS-BRA, sensitivity of the fold 4 model",percent,results/phase_6/busbra/spread.csv,unit=fold;value=4,sensitivity
+pow_diff,True difference assumed for the power of H2,quote,PRD.md,"quote=0,07",
+per_pat,Assumed BUSI images per patient,quote,PRD.md,"quote=1,3",
+sib,"Test images with a possible sibling in training, rough estimate",quote,PRD.md,quote=34%,
+true85,"Worst case, true AUROC",quote,PRD.md,"quote=0,85",
+seen93,"Worst case, AUROC that could be seen",quote,PRD.md,"quote=0,93",
+pow_b,Power of H2 with BrEaST,quote,PRD.md,quote=48–64%,
+pow_u,Power of H2 with BUS-BRA,quote,PRD.md,quote=83–93%,
+det,"Smallest H1 difference that can be detected, rough range",quote,PRD.md,"quote=0,02–0,05",
+txt_b,Benign BUSI images with text or lines,quote,PRD.md,quote=31%,
+txt_m,Malignant BUSI images with text or lines,quote,PRD.md,quote=21%,
+box,"H3 box, share of the canvas",percent,results/phase_5/summary.json,path=,box_share_of_canvas
